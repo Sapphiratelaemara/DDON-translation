@@ -1101,6 +1101,8 @@ class GitHubSync:
                             elif config_key == 'presets':
                                 if 'presets' in remote_content:
                                     self.cm.config['presets'] = remote_content['presets']
+                                if 'first_line_presets' in remote_content:
+                                    self.cm.config['first_line_presets'] = remote_content['first_line_presets']
                                 if 'wall_presets' in remote_content:
                                     self.cm.config['wall_presets'] = remote_content['wall_presets']
                             elif config_key == 'speaker_data':

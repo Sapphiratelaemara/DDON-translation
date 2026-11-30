@@ -180,6 +180,7 @@ let originalState = {
         lastConfig: null,
         selectedTag: null,
         selectedPreset: null,
+        selectedFirstLinePreset: null,
         selectedWall: null,
         selectedFolder: null,
         selectedTrigger: null,
@@ -1958,7 +1959,10 @@ async function rewrapEditor() {
     const text = document.getElementById('en-editor').innerText;
     saveUndoState('rewrapEditor');
     const limit = state.standardLimit;
-    const rewrapped = await eel.rewrap_text(text, limit)();
+    const entryType = state.reviewer.currentItem?.entry_type || '';
+    const speaker = state.reviewer.currentItem?.speaker || '';
+    const presetName = document.getElementById('char-limit-preset')?.value || '';
+    const rewrapped = await eel.rewrap_text(text, limit, entryType, speaker, presetName)();
     if (rewrapped !== undefined && rewrapped !== null) {
         const ed = document.getElementById('en-editor');
         if (ed) {
@@ -2029,8 +2033,13 @@ function syncLineCounters() {
     const text = (ed.innerText || '').replace(/\r\n?/g, '\n');
     const lines = text ? text.split('\n') : [];
     const limit = state.standardLimit || 50;
+    const presetKey = String(document.getElementById('char-limit-preset')?.value || '')
+        .replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const isNpcChat = presetKey === 'chatboxnpc';
+    const speaker = isNpcChat ? (state.reviewer.currentItem?.speaker || '').trim() : '';
+    const speakerLengthPromise = isNpcChat ? getTagAwareCharCount(speaker) : Promise.resolve(0);
     ctr.innerHTML = '';
-    
+
     // Process all lines
     for (let i = 0; i < lines.length; i++) {
         let lineText = lines[i] || '';
@@ -2045,24 +2054,29 @@ function syncLineCounters() {
         
         // Get tag-aware character count (async but fire-and-forget for UI responsiveness)
         let charCount = lineText.length; // Default to raw length
-        getTagAwareCharCount(lineText).then(count => {
-            charCount = count;
-            // Update the span if it exists
-            const spans = ctr.children;
-            if (spans[i]) {
-                spans[i].innerText = charCount;
-                if (charCount > limit) spans[i].style.color = '#ff6b6b';
-                else if (charCount > limit * 0.8) spans[i].style.color = '#ffa502';
-                else spans[i].style.color = 'var(--accent-color)';
-            }
-        });
-        
         const s = document.createElement('span');
         s.innerText = charCount;
-        if (charCount > limit) s.style.color = '#ff6b6b';
-        else if (charCount > limit * 0.8) s.style.color = '#ffa502';
-        else s.style.color = 'var(--accent-color)';
+        const getLineLimit = speakerLength => (
+            isNpcChat && i === 0
+                ? Math.max(1, limit - speakerLength - 2 - 9)
+                : limit
+        );
+        const updateCounter = (count, speakerLength) => {
+            const lineLimit = getLineLimit(speakerLength);
+            s.innerText = count;
+            s.title = `${count} / ${lineLimit} characters`;
+            if (count > lineLimit) s.style.color = '#ff6b6b';
+            else if (count > lineLimit * 0.8) s.style.color = '#ffa502';
+            else s.style.color = 'var(--accent-color)';
+        };
+        updateCounter(charCount, speaker.length);
         ctr.appendChild(s);
+
+        Promise.all([getTagAwareCharCount(lineText), speakerLengthPromise]).then(
+            ([count, speakerLength]) => {
+                if (s.parentElement === ctr) updateCounter(count, speakerLength);
+            }
+        );
     }
 }
 
@@ -2092,9 +2106,34 @@ async function updateReviewerCounters() {
     await scanAnachronisms(ed.innerText);
 }
 
+const previewProfileByLimitPreset = {
+    dialoguebox: 'dialogue',
+    rimwarp: 'item_window',
+    questinfo: 'questlog_scroll',
+    substory: 'substory',
+    tutorials: 'tutorial_body',
+    chatbox: 'chat',
+    chatboxpawn: 'chat',
+    chatboxnpc: 'chat',
+    popupexamines: 'exm_list',
+};
+
+function selectPreviewProfileForLimitPreset(presetName) {
+    const presetKey = String(presetName || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const profileName = previewProfileByLimitPreset[presetKey];
+    const profileSelect = document.getElementById('preview-box-type');
+    if (!profileName || !profileSelect || !state.preview?.profiles?.[profileName]) return false;
+
+    const changed = profileSelect.value !== profileName;
+    profileSelect.value = profileName;
+    state.preview.currentType = profileName;
+    syncPreviewControls();
+    return changed;
+}
+
 let previewRenderVersion = 0;
 
-function updatePreview(loadIdx) {
+async function updatePreview(loadIdx) {
     const renderVersion = ++previewRenderVersion;
     const renderIdx = state.reviewer.currentIdx;
     const startTime = performance.now();
@@ -2107,9 +2146,20 @@ function updatePreview(loadIdx) {
         return;
     }
     
-    const boxType = document.getElementById('preview-box-type')?.value || 'dialogue';
-    // Replace HTML tags with lore values before sending to preview
-        let text = ed.innerText || ed.textContent || '';
+    const currentItem = state.reviewer.currentItem;
+    const presetKey = String(document.getElementById('char-limit-preset')?.value || '')
+        .replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const isNpcChat = presetKey === 'chatboxnpc';
+    const presetProfile = previewProfileByLimitPreset[presetKey];
+    const selectedProfile = document.getElementById('preview-box-type')?.value || 'dialogue';
+    const boxType = isNpcChat
+        ? 'chat'
+        : (!state.preview?.userSelectedProfile
+            && state.preview?.profiles?.[presetProfile]
+            ? presetProfile
+            : selectedProfile);
+    // Preview the editor's existing line breaks; Ctrl+R applies wrapping.
+    let text = ed.innerText || ed.textContent || '';
         
         // Replace tags using tag map with display rules (always run, not dependent on lore context)
         const config = state.settings.lastConfig || {};
@@ -2139,6 +2189,9 @@ function updatePreview(loadIdx) {
         }
         // Simple tag cleanup for any remaining unmatched tags
         text = text.replace(/<[^>]*>/g, '');
+        if (isNpcChat && currentItem?.speaker) {
+            text = `[00:00] ${currentItem.speaker} : ${text}`;
+        }
         
     console.log(`[updatePreview] boxType=${boxType}, text length=${text.length}, text="${text.substring(0, 100)}..."`);
     console.log(`[updatePreview] Text has ${text.split('\n').length} lines`);
@@ -2983,19 +3036,28 @@ async function loadLimitPresets() {
             charSelect.innerHTML = '';
             Object.entries(presets.char_presets).forEach(([name, value]) => {
                 const opt = document.createElement('option');
-                opt.value = value;
+                opt.value = name;
+                opt.dataset.limit = value;
                 opt.text = name;
                 charSelect.appendChild(opt);
             });
             // Select current preset
-            const selectedValue = presets.char_presets[presets.selected_char];
-            if (selectedValue) charSelect.value = selectedValue;
+            if (presets.char_presets[presets.selected_char] !== undefined) {
+                charSelect.value = presets.selected_char;
+            }
+            selectPreviewProfileForLimitPreset(charSelect.value);
             
             // Handle change
             charSelect.onchange = async () => {
                 await eel.save_config_field('selected_preset', charSelect.options[charSelect.selectedIndex].text)();
-                state.standardLimit = parseInt(charSelect.value);
+                state.standardLimit = parseInt(
+                    charSelect.options[charSelect.selectedIndex].dataset.limit, 10
+                );
+                if (state.preview) state.preview.userSelectedProfile = false;
+                selectPreviewProfileForLimitPreset(charSelect.value);
                 updateReviewerCounters();
+                syncLineCounters();
+                updatePreview(state.reviewer.currentIdx);
             };
         }
         
@@ -3094,7 +3156,7 @@ async function replaceAnachronism(word, suggestion, position = null) {
 // =============================================================================
 function initPreviewActions() {
     // Initialize preview state
-    state.preview = { profiles: {}, currentType: 'dialogue' };
+    state.preview = { profiles: {}, currentType: 'dialogue', userSelectedProfile: false };
     
     // Load profiles
     loadPreviewProfiles();
@@ -3104,23 +3166,18 @@ function initPreviewActions() {
     if (boxType) boxType.onchange = () => {
         console.log('[initPreviewActions] Box type changed to:', boxType.value);
         state.preview.currentType = boxType.value;
+        state.preview.userSelectedProfile = true;
         syncPreviewControls();
         updatePreview(undefined); // Pass undefined to skip index check
     };
 
     // Font size change
     const fontSize = document.getElementById('preview-font-size');
-    if (fontSize) fontSize.onchange = () => {
-        savePreviewProfile();
-        updatePreview();
-    };
+    if (fontSize) fontSize.onchange = applyPreviewProfileAndRender;
 
     // Spacing change
     const spacing = document.getElementById('preview-spacing');
-    if (spacing) spacing.onchange = () => {
-        savePreviewProfile();
-        updatePreview();
-    };
+    if (spacing) spacing.onchange = applyPreviewProfileAndRender;
 
     // Calibration toggle
     const calibrateBtn = document.getElementById('btn-preview-calibrate');
@@ -3137,24 +3194,15 @@ function initPreviewActions() {
     // Calibration input changes
     ['crop-x1', 'crop-y1', 'crop-x2', 'crop-y2', 'text-x', 'text-y'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.onchange = () => { savePreviewProfile(); updatePreview(); };
+        if (el) el.onchange = applyPreviewProfileAndRender;
     });
     
     // Calibration apply buttons
-    document.getElementById('btn-apply-crop')?.addEventListener('click', () => {
-        savePreviewProfile();
-        updatePreview();
-    });
+    document.getElementById('btn-apply-crop')?.addEventListener('click', applyPreviewProfileAndRender);
     
-    document.getElementById('btn-apply-text')?.addEventListener('click', () => {
-        savePreviewProfile();
-        updatePreview();
-    });
+    document.getElementById('btn-apply-text')?.addEventListener('click', applyPreviewProfileAndRender);
     
-    document.getElementById('btn-apply-color')?.addEventListener('click', () => {
-        savePreviewProfile();
-        updatePreview();
-    });
+    document.getElementById('btn-apply-color')?.addEventListener('click', applyPreviewProfileAndRender);
 
     // Add/remove preview types
     const addBtn = document.getElementById('btn-add-preview-type');
@@ -3196,6 +3244,8 @@ async function loadPreviewProfiles() {
         
         const boxType = document.getElementById('preview-box-type');
         if (boxType && profiles) {
+            const selectedType = boxType.value;
+
             // Get existing options to avoid duplicates
             const existingOptions = new Set();
             Array.from(boxType.options).forEach(opt => existingOptions.add(opt.value));
@@ -3210,11 +3260,22 @@ async function loadPreviewProfiles() {
                 }
             });
             
-            // Select dialogue by default if it exists
-            if (profiles['dialogue']) {
+            // Preserve a valid user selection; only choose a default when needed.
+            if (selectedType && profiles[selectedType]) {
+                boxType.value = selectedType;
+            } else if (profiles['dialogue']) {
                 boxType.value = 'dialogue';
+            } else {
+                boxType.value = Object.keys(profiles)[0] || '';
             }
+            state.preview.currentType = boxType.value;
             syncPreviewControls();
+            if (!state.preview.userSelectedProfile) {
+                const preset = document.getElementById('char-limit-preset')?.value;
+                if (selectPreviewProfileForLimitPreset(preset)) {
+                    updatePreview(undefined);
+                }
+            }
         }
     } catch (error) {
         console.error('Failed to load preview profiles:', error);
@@ -3262,7 +3323,18 @@ function adjustNum(id, delta) {
     el.dispatchEvent(new Event('change'));
 }
 
-function savePreviewProfile() {
+async function applyPreviewProfileAndRender() {
+    try {
+        await savePreviewProfile();
+        await updatePreview();
+    } catch (error) {
+        console.error('[applyPreviewProfileAndRender] Failed to save preview profile:', error);
+        const container = document.getElementById('preview-container');
+        if (container) container.innerText = 'Preview unavailable: failed to save calibration.';
+    }
+}
+
+async function savePreviewProfile() {
     const boxType = document.getElementById('preview-box-type')?.value;
     if (!boxType) return;
     
@@ -3291,7 +3363,11 @@ function savePreviewProfile() {
     };
     
     console.log(`[savePreviewProfile] Saving profile for ${boxType}:`, profile);
-    eel.save_preview_profile(boxType, profile)();
+    state.preview.profiles[boxType] = profile;
+    const saved = await eel.save_preview_profile(boxType, profile)();
+    if (!saved) {
+        throw new Error(`Backend rejected preview profile "${boxType}".`);
+    }
 }
 
 // =============================================================================
@@ -5029,6 +5105,7 @@ async function loadSettings() {
         // 3. Complex Mapping Sections (The "Missing" Entries)
         renderSettingsTags(config.tag_map || {});
         renderSettingsPresets(config.presets || {});
+        renderSettingsFirstLinePresets(config.first_line_presets || {});
         renderSettingsWall(config.wall_presets || {});
 
         // 4. Advanced Sections
@@ -5847,6 +5924,44 @@ function initSettingsActions() {
         });
     };
 
+    // --- First-line character limit presets ---
+    const btnAddFirstLineLimit = document.getElementById('btn-add-first-line-limit');
+    if (btnAddFirstLineLimit) btnAddFirstLineLimit.onclick = () => {
+        openInputModal('ADD FIRST-LINE LIMIT', 'Format: Preset Name:Limit (e.g. Chatbox:18)', '', (res) => {
+            if (!res || !res.includes(':')) return;
+            const [name, val] = res.split(':');
+            const limit = parseInt(val.trim());
+            if (isNaN(limit)) return openAlertModal('ERROR', 'Limit must be a number.');
+            eel.update_map_setting('first_line_presets', name.trim(), limit)().then(() => loadSettings());
+        });
+    };
+    const btnEditFirstLineLimit = document.getElementById('btn-edit-first-line-limit');
+    if (btnEditFirstLineLimit) btnEditFirstLineLimit.onclick = async () => {
+        const key = state.settings.selectedFirstLinePreset;
+        if (!key) return openAlertModal('ERROR', 'Select a first-line preset first.');
+        const currentVal = state.settings.lastConfig?.first_line_presets?.[key];
+        openInputModal('EDIT FIRST-LINE LIMIT', `Edit preset "${key}" (current: ${currentVal}):`, `${key}:${currentVal}`, async (res) => {
+            if (!res || !res.includes(':')) return;
+            const [name, val] = res.split(':');
+            const limit = parseInt(val.trim());
+            if (isNaN(limit)) return openAlertModal('ERROR', 'Limit must be a number.');
+            await eel.delete_map_setting('first_line_presets', key)();
+            await eel.update_map_setting('first_line_presets', name.trim(), limit)();
+            loadSettings();
+        });
+    };
+    const btnDelFirstLineLimit = document.getElementById('btn-del-first-line-limit');
+    if (btnDelFirstLineLimit) btnDelFirstLineLimit.onclick = () => {
+        const key = state.settings.selectedFirstLinePreset;
+        if (!key) return openAlertModal('ERROR', 'Select a first-line preset first.');
+        openConfirmModal('DELETE FIRST-LINE LIMIT', `Delete first-line limit for "${key}"?`, async (confirmed) => {
+            if (confirmed) {
+                await eel.delete_map_setting('first_line_presets', key)();
+                loadSettings();
+            }
+        });
+    };
+
     // --- Wall presets ---
     const btnAddWall = document.getElementById('btn-add-wall');
     if (btnAddWall) btnAddWall.onclick = () => {
@@ -6115,6 +6230,18 @@ function renderSettingsPresets(presets) {
     list.innerHTML = '';
     Object.entries(presets).forEach(([name, val]) => {
         const li = buildSelectableLi(`${name} : ${val} chars`, () => { state.settings.selectedPreset = name; }, list);
+        list.appendChild(li);
+    });
+}
+
+function renderSettingsFirstLinePresets(presets) {
+    const list = document.getElementById('first-line-limit-list');
+    if (!list) return;
+    list.innerHTML = '';
+    Object.entries(presets).forEach(([name, val]) => {
+        const li = buildSelectableLi(`${name} : ${val} chars`, () => {
+            state.settings.selectedFirstLinePreset = name;
+        }, list);
         list.appendChild(li);
     });
 }

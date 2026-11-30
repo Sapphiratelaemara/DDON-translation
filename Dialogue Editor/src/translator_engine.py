@@ -54,7 +54,7 @@ class TranslationEngine:
                 lines.pop(i)                 # remove current line (don't advance i)
         return '\n'.join(lines)
 
-    def master_tag_wrap(self, text, limit):
+    def master_tag_wrap(self, text, limit, first_line_limit=None):
         if not text:
             return ""
 
@@ -69,15 +69,24 @@ class TranslationEngine:
             seg = seg.strip()
             if not seg:
                 continue
-            # If this segment is already within the limit, don't re-wrap it
-            if self.get_simulated_len(seg) <= limit:
+            segment_limit = (
+                first_line_limit
+                if not result_lines and first_line_limit is not None
+                else limit
+            )
+            # If this segment is already within its limit, don't re-wrap it.
+            if self.get_simulated_len(seg) <= segment_limit:
                 result_lines.append(seg)
             else:
-                result_lines.extend(self._wrap_segment(seg, limit))
+                result_lines.extend(
+                    self._wrap_segment(seg, limit, first_line_limit=segment_limit)
+                )
             segment_ends.add(len(result_lines) - 1)
 
         # Step 3: stub balancing — but never across segment boundaries
-        result_lines = self._balance_stubs(result_lines, limit, segment_ends)
+        result_lines = self._balance_stubs(
+            result_lines, limit, segment_ends, first_line_limit=first_line_limit
+        )
 
         return "\n".join(result_lines)
 
@@ -129,27 +138,31 @@ class TranslationEngine:
                 
         return tokens
 
-    def _wrap_segment(self, text, limit):
-        """Wrap a single flat string into lines within limit."""
+    def _wrap_segment(self, text, limit, first_line_limit=None):
+        """Wrap a flat string, optionally using a separate limit for its first line."""
         if not text:
             return []
         lines = []
         current_line = ""
+        current_limit = first_line_limit if first_line_limit is not None else limit
         for word in self._tokenise(text):
             test_line = current_line + word
-            if self.get_simulated_len(test_line) <= limit:
+            if self.get_simulated_len(test_line) <= current_limit:
                 current_line = test_line
             else:
                 if current_line:
                     lines.append(current_line.rstrip())
                     current_line = word.lstrip()
+                    current_limit = limit
                 else:
                     current_line = word   # word alone exceeds limit — accept it
         if current_line:
             lines.append(current_line.rstrip())
         return lines
 
-    def _balance_stubs(self, lines, limit, segment_ends=None, stub_ratio=0.40):
+    def _balance_stubs(
+        self, lines, limit, segment_ends=None, stub_ratio=0.40, first_line_limit=None
+    ):
         """Eliminate stub lines by pulling words from the preceding line.
         Never crosses segment boundaries (intentional breaks from the source text).
         segment_ends: set of line indices that are the last line of their segment."""
@@ -169,8 +182,14 @@ class TranslationEngine:
                 # if line i-1 is the last line of its segment, skip
                 if (i - 1) in segment_ends:
                     continue
+                current_limit = limit
+                previous_limit = (
+                    first_line_limit
+                    if i == 1 and first_line_limit is not None
+                    else limit
+                )
                 line_len = self.get_simulated_len(lines[i])
-                if line_len >= limit * stub_ratio:
+                if line_len >= current_limit * stub_ratio:
                     continue
                 visible = [t for t in self._tokenise(lines[i]) if t.strip()]
                 if not visible:
@@ -184,7 +203,8 @@ class TranslationEngine:
                 candidate_curr = last_word.lstrip() + (' ' if lines[i].strip() else '') + lines[i]
                 if (candidate_prev and
                         self.get_simulated_len(candidate_prev) >= 1 and
-                        self.get_simulated_len(candidate_curr) <= limit):
+                        self.get_simulated_len(candidate_prev) <= previous_limit and
+                        self.get_simulated_len(candidate_curr) <= current_limit):
                     lines[i - 1] = candidate_prev
                     lines[i]     = candidate_curr.lstrip()
                     changed = True

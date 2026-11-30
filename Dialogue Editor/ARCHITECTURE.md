@@ -5,11 +5,11 @@
 The DDON Dialogue Editor is a desktop application for translating and editing Japanese game dialogue to English. It provides a comprehensive suite of tools including batch scanning, translation assistance, glossary lookup, lore context integration, and AI-powered suggestions.
 
 **Technology Stack:**
-- **Backend**: Python 3.13+
+- **Backend**: Python 3.x
 - **Frontend**: HTML/CSS/JavaScript (Vanilla)
 - **Desktop Bridge**: Eel (Python-JavaScript IPC)
 - **External APIs**: DeepL (translation), OpenRouter (AI chat)
-- **Natural Language Processing**: Janome (Japanese tokenization), Jamdict (Japanese-English dictionary)
+- **Optional glossing**: Janome (Japanese tokenization), Jamdict (Japanese-English dictionary and local database)
 
 ## Architecture Pattern
 
@@ -42,7 +42,7 @@ The application follows a **client-server architecture** where:
 │  └――――――――――┘  └――――――――――┘  └――――――――――┘  └――――――――――┘  │
 │  ┌――――――――――┐  ┌――――――――――┐  ┌――――――――――┐  ┌――――――――――┐  │
 │  │ Trans    │  │  Batch   │  │  File    │  │  Search  │  │
-│  │ Engine   │  │  Runner  │  │  Utils   │  │  Window  │  │
+│  │ Engine   │  │  Runner  │  │  Utils   │  │  UI      │  │
 │  │(src/)    │  │(src/)    │  │(src/)    │  │          │  │
 │  └――――――――――┘  └――――――――――┘  └――――――――――┘  └――――――――――┘  │
 │  ┌――――――――――┐  ┌――――――――――┐  ┌――――――――――┐  ┌――――――――――┐  │
@@ -57,8 +57,9 @@ The application follows a **client-server architecture** where:
                     ┌――――――――――――――┐
                     │  CSV Files   │
                     │  Glossary    │
-                    │  Bible       │
                     │  Config JSON │
+                    │  Translation │
+                    │  Data        │
                     └――――――――――――――┘
 ```
 
@@ -66,55 +67,44 @@ The application follows a **client-server architecture** where:
 
 ```
 Dialogue Editor/
-├── main.py                 # Application entry point, Eel routes, global state
-├── count_chars.py         # Utility script for character counting
-├── runtime_hook.py        # PyInstaller runtime hook
-├── requirements.txt        # Python dependencies
-├── keys.json              # API keys (separate for security, global)
-├── ARCHITECTURE.md        # This file
-├── USER_GUIDE.html        # User documentation
-├── src/                   # Source code modules
-│   ├── config_manager.py  # Configuration management (JSON files)
-│   ├── github_sync.py     # GitHub synchronization for per-language data
-│   ├── api_handler.py     # External API clients (DeepL, OpenRouter)
+├── main.py                  # Application entry point, Eel routes, and shared state
+├── run_test_mode.py         # Test-mode launcher
+├── count_chars.py           # Character-count utility
+├── requirements.txt         # Python package requirements
+├── ARCHITECTURE.md          # This architecture guide
+├── USER_GUIDE.html          # End-user manual
+├── src/
+│   ├── config_manager.py    # Per-language config and local settings
+│   ├── github_sync.py       # GitHub-backed shared-data synchronization
+│   ├── translation_manager.py # Per-source-file translation records and logs
+│   ├── translation_memory.py # TM matching, substitution, and cross-language features
 │   ├── translator_engine.py # Text wrapping and translation processing
-│   ├── lore_engine.py     # Lore/context system, archetypes, in-universe vocab
-│   ├── gloss_engine.py    # Japanese morpheme glossing (Janome + Jamdict)
-│   ├── lore_data.py       # Default archetypes, vocabulary, anachronism patterns
-│   ├── translation_memory.py # Translation memory management and fuzzy matching
-│   ├── file_utils.py      # CSV file reading utilities
-│   ├── batch_runner.py    # Batch scanning logic (background thread)
-│   ├── translation_manager.py # Translation data management
-│   ├── prefetch_manager.py # Local-only prefetch caching (TM, gloss, lore, adjacent context)
-│   └── check_keys.py      # Utility script for testing API keys
-├── config/                # Per-language configuration directory
-│   ├── en/                # English language configuration
-│   │   ├── formatter_config.json   # Main configuration - non-split keys only (triggers, styles, wall_preset, sync_language, pretranslate_settings, config_dir, deepl_target_lang, archetypes, entry_type_rules, replace_rules, ai_prompt, ai_button_prompts, substitution_rules)
-│   │   ├── glossary.csv           # Reference/glossary data (per-language, synced to GitHub). 6-col CSV: term, meaning (| delimited), '', '', '', description
-│   │   ├── tag_map.json           # Tag mappings (synced to GitHub)
-│   │   ├── presets.json           # Character presets (synced to GitHub)
-│   │   ├── speaker_data.json      # Speaker archetypes & notes (synced to GitHub)
-│   │   ├── tag_display.json       # Tag display settings (synced to GitHub)
-│   │   ├── preview_font.json      # Font preview settings (synced to GitHub)
-│   │   ├── user_settings.json      # User preferences (local only)
-│   │   ├── memory.json             # Learned fixes (local only)
-│   │   ├── translation_memory.json # Translation memory entries (compressed, synced to GitHub)
-│   │   ├── anach_definitions.json # Anachronism definitions (synced to GitHub)
-│   │   ├── archaic_examples.json  # Archaic word examples (synced to GitHub)
-│   │   ├── .sync_push_cache.json  # Push change-detection cache (per-language, not synced)
-│   │   ├── .sync_pull_cache.json  # Pull change-detection cache (per-language, not synced)
-│   │   ├── prefetch_cache.json    # Prefetch manager cache (per-language, not synced)
-│   │   ├── cache.json             # API response cache (per-language, not synced)
-│   │   ├── review_queues_cache.json # Review queues (per-language, not synced)
-│   │   └── review_items_cache.json # Manual translation queue (per-language, not synced)
-│   └── [lang]/            # Other language directories
-├── web/                   # Frontend web interface
-│   ├── index.html         # Main HTML structure
-│   ├── style.css          # Stylesheets
-│   └── app.js             # Frontend JavaScript controller
-├── assets/                # Static assets
-├── deps/                  # External dependencies (jamdict data)
-└── __pycache__/           # Python bytecode cache
+│   ├── batch_runner.py      # Batch scan worker
+│   ├── file_utils.py        # CSV discovery, reading, and trigger matching
+│   ├── api_handler.py       # DeepL and OpenRouter clients
+│   ├── lore_engine.py       # Glossary, archetypes, vocabulary, and anachronisms
+│   ├── gloss_engine.py      # Optional Janome/Jamdict gloss lookup
+│   ├── prefetch_manager.py  # Local prefetch cache
+│   ├── voice_context.py     # Voice profiles and translation examples
+│   ├── source_validator.py  # Source validation
+│   ├── integrity_checker.py # Translation-data integrity checks
+│   ├── conflict_resolver.py # Conflict-resolution support
+│   ├── ai_log.py            # AI request log helpers
+│   ├── lore_data.py         # Default lore and vocabulary data
+│   └── check_keys.py        # API-key check utility
+├── config/<lang>/
+│   ├── formatter_config.json, user_settings.json, memory.json
+│   ├── glossary.csv, archetypes.json, vocabulary and split config JSON
+│   ├── translation_memory.json
+│   ├── translation_data/<source-file>/ # Local status/log records
+│   └── cache and review-queue files   # Local-only runtime data
+├── web/                     # Eel-hosted single-page web interface
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
+├── assets/                  # Application assets
+├── data/                    # Application data
+└── deps/jamdict_data/       # Optional Jamdict database, downloaded on request
 ```
 
 ## Key Components
@@ -140,7 +130,7 @@ review_items = []               # Current review queue
 current_review_idx = 0          # Current item index
 pending_csv_writes = {}         # Pending CSV write operations
 _csv_cache = {}                 # CSV read cache
-active_editors = []            # Active editor windows
+active_editors = []            # Legacy in-memory editor-session registry; not wired to the frontend
 ```
 
 **Eel Routes:**
@@ -191,10 +181,10 @@ Functions decorated with `@eel.expose` are callable from JavaScript:
 - `toggle_dark_mode()` - Toggle dark/light theme
 - `refresh_ui()` - Refresh UI state
 
-**Editor Windows:**
-- `notify_active_editors()` - Notify active editor windows
-- `register_editor()` - Register editor window
-- `unregister_editor()` - Unregister editor window
+**Editor Session Tracking (legacy):**
+- `register_editor()` / `unregister_editor()` - Update an in-memory editor-session registry.
+- `notify_active_editors()` - Return the registry count; it does not broadcast to browser sessions.
+- The current web frontend does not call these routes.
 
 **Log:**
 - `clear_log()` - Clear log messages
@@ -279,10 +269,13 @@ Functions decorated with `@eel.expose` are callable from JavaScript:
 - `get_unapproved_entries_with_comments()` - Get unapproved entries with comments
 
 **GitHub Sync:**
-- `sync_push(translation_manager, progress_callback=None)` - Push data to GitHub (skips unchanged files via persisted hash cache)
-- `sync_pull(translation_manager, progress_callback=None)` - Pull data from GitHub (skips unchanged files via persisted SHA cache + conditional requests)
-- `startup_sync()` - Run a GitHub pull at app startup, streaming progress to the UI via `eel.sync_progress()`
-- `get_sync_status()` - Get sync status
+- `sync_push()` - Manually push local translation data to GitHub.
+- `sync_pull()` - Manually pull and merge remote translation data.
+- `sync_config_files()` - Manually push shared configuration files.
+- `startup_sync()` - Pull data at startup and stream progress to the UI via `updateStartupSyncStatus`.
+- `get_sync_status()` - Return sync configuration and status to the frontend.
+
+The exposed routes delegate to `GitHubSync` methods in `src/github_sync.py`. The module methods accept the translation manager and optional progress callback; those are not arguments passed by the frontend.
 
 **Search:**
 - `perform_search()` - Database search
@@ -368,54 +361,49 @@ save_vocab(file, data)        # Save vocabulary file
 - Synchronize per-language data with GitHub repository
 - Push/pull translation data (status, logs, comments) per entry file
 - Push/pull language-level files (archetypes, vocab, anach definitions, archaic examples, translation memory)
-- Automatic merge of conflicts (timestamp-based, keeps both versions when same entry_id)
-- Auto-sync on schedule if enabled
+- Queue pushes after local updates and support periodic background pulls when Auto-Sync is enabled
 
 **Synced Files (Per-Language):**
 - `glossary.csv` - Reference/glossary data (per-language; 6-col CSV, meaning `|`-delimited)
 - `formatter_config.json` - Main configuration (non-split keys only: triggers, styles, wall_preset, sync_language, pretranslate_settings, config_dir, deepl_target_lang, archetypes, entry_type_rules, replace_rules, ai_prompt, ai_button_prompts, substitution_rules)
 - `tag_map.json` - Tag mappings (1,485 entries)
-- `presets.json` - Character presets (7 presets)
+- `presets.json` - Character, first-line, and wall-of-text presets
 - `speaker_data.json` - Speaker archetypes and notes
 - `tag_display.json` - Tag display settings (1,402 entries)
 - `preview_font.json` - Font preview settings
 - `anach_definitions.json` - Anachronism definitions
 - `archaic_examples.json` - Archaic word examples
-- `translation_memory.json` - Translation memory entries (compressed with gzip)
+- `translation_memory.json` - Translation memory entries (compressed for transfer)
 - Entry data: status, logs, comments per source file
 
 **NOT Synced (Local Only):**
 - `memory.json` - User's learned fixes
 - `user_settings.json` - User preferences (sync settings, paths, theme)
 - `prefetch_cache.json` - Performance cache
-- `api_response_cache.json` - API response cache
+- `cache.json` - API response cache
 - `review_queues_cache.json` - Review queues (per-language)
-- `manual_translation_queue.json` - Manual translation queue (per-language)
-- `api_keys.json` - API keys (global)
+- `review_items_cache.json` - Manual translation queue (per-language)
+- `keys.json` - API keys (global, in the project root)
 
-**Key Methods:**
+**Key `GitHubSync` Methods (`src/github_sync.py`):**
 ```python
-sync_push(translation_manager)  # Push local data to GitHub (with merge)
-sync_pull(translation_manager, progress_callback=None, on_glossary_changed=None)  # Pull remote data; returns {"success", "glossary_changed"} and invokes the reload hook only when a glossary file changed
-is_configured()                  # Check if sync is configured
-sync_auto_enabled()              # Check if auto-sync is enabled
-_merge_translation_memory(local, remote)  # Merge TM entries
-_merge_status_entries(local, remote)       # Merge status entries
-_merge_logs(local, remote)                # Merge logs
+sync_push(translation_manager, progress_callback=None)  # Push local data to GitHub
+sync_pull(translation_manager, progress_callback=None, on_glossary_changed=None)  # Pull remote data and report progress
+is_configured()                  # True when both repository URL and token are set
+request_push(urgent=False)       # Queue a delayed push after a local change
+start_auto_sync(translation_manager)  # Start periodic pull/push checks
 ```
 
-**Merge Strategy:**
-- **Translation Memory**: Combines all entries from local and remote, sorts by timestamp
-- **Status Entries**: Merges entries by entry_id. If same entry_id exists in both, keeps both by appending timestamp to key (e.g., "abc123_2026-04-12T13:59:00")
-- **Logs**: Deduplicates by log ID, keeps newer timestamp for duplicates
-- **Split Config Files**: Each file synced independently to avoid duplication
+**Sync behavior:**
+- Configured data is scoped to the active language.
+- Local saves queue a push after 30 minutes; comments and glossary edits queue an urgent push after 1 minute. Pending data is also flushed on shutdown.
+- The Auto-Sync setting enables periodic background checks, including pulls at 30-minute intervals. The frontend performs one startup pull whenever sync is configured, whether or not Auto-Sync is enabled.
+- Entry status and logs are stored per source file. Logs are deduplicated by ID and timestamp when synchronizing.
+- Split configuration files are synchronized independently. Unchanged files are skipped using persisted content-hash and remote-SHA caches.
 
-**Hash-Based Entry IDs:**
-- All translation entries and TM entries use hash-based entry IDs generated from source text
-- SHA256 hash of normalized source text, first 16 characters
-- Ensures all translations of the same source text have the same base entry_id
-- Allows proper grouping and merge of multiple translations of the same string
-- Generated in `translation_manager.generate_entry_id()` and used throughout the system
+**Entry IDs:**
+- Translation records use IDs generated from normalized source text in `translation_manager.generate_entry_id()`.
+- Translation Memory has its own entry model; do not assume its IDs use the same scheme.
 
 **Sync Structure on GitHub:**
 ```
@@ -431,14 +419,16 @@ _merge_logs(local, remote)                # Merge logs
     ├── archaic_examples.json  # Archaic word examples
     ├── translation_memory.json # Translation memory (compressed)
     └── <sanitized_filename>/  # Per source file
-        ├── status.json        # Entry status data (with hash-based entry IDs)
-        ├── logs.json          # Translation logs (comments embedded)
+        ├── status.json        # Remote entry status data
+        └── logs.json          # Remote translation logs
 ```
+
+Locally, status and log records are stored in `config/<lang>/translation_data/<source-file>/` as MessagePack (`.mp`) when available, with JSON fallback. GitHub sync uses JSON files for those records.
 
 **Sync Timing:**
 - Push (upload): Every 30 minutes (`PUSH_INTERVAL_DEFAULT = 1800s`)
 - Pull (download): Every 30 minutes (`PULL_INTERVAL = 1800s`)
-- Urgent push (after comments): 1 minute (`PUSH_INTERVAL_COMMENT = 60s`)
+- Urgent push (after comments and glossary edits): 1 minute (`PUSH_INTERVAL_COMMENT = 60s`)
 
 **Data Usage Optimization:**
 - **Push-side change detection (persisted cache):** Before uploading, each file's content hash is compared against `config/<lang>/.sync_push_cache.json` (a persisted map of `file_path -> sha256`). If unchanged, the upload is skipped entirely with zero network calls. The cache survives app restarts, so a second push of identical data is near-instant.
@@ -452,7 +442,7 @@ _merge_logs(local, remote)                # Merge logs
 - **Translation memory compressed** with gzip (~4x reduction, `mtime=0` for stable hashes)
 - **Large files fetched** via direct `download_url` (binary, not base64)
 - **Dirty file tracking** - only pushes modified files
-- **Startup sync window:** On app launch, `startup_sync()` runs a GitHub pull and streams progress to a modal (`#modal-startup-sync`) via `eel.sync_progress()`, so the user sees what's being fetched instead of a frozen UI. The window auto-closes when the fetch completes (or immediately if sync is unconfigured). A 60-second safety timeout force-closes it even if the backend call hangs.
+- **Startup sync window:** On launch, the frontend checks `get_sync_status()` and calls `startup_sync()` only when both the repository and token are configured. Progress is sent to the startup modal through `updateStartupSyncStatus`; unconfigured clients do not show the sync modal.
 - **Glossary cache reload after pull (conditional):** A GitHub pull can update `glossary.csv` without going through `save_reference_entry`. To prevent the References panel from showing stale cached data (e.g. a multi-option meaning rendered as a single entry), `sync_pull()` tracks whether a LoreEngine-dependent file (`glossary.csv` / `archetypes.json`) **actually changed** this pull and only then invokes the glossary reload hook (`_reload_glossary_caches()`). Unchanged pulls — or pulls that only touched entry data / translation memory — do **not** trigger the reload, so the prefetch cache is preserved instead of being wiped and forcing every entry to recompute. The hook is registered once via `GitHubSync.set_glossary_reload_hook()` and fires for manual pulls, the startup fetch, and the background auto-sync loop alike.
 
 **Sync Caches (Per-Language, Persisted):**
@@ -570,14 +560,15 @@ Character personality types that influence translation style (e.g., "Noble", "Pe
 ### 7. Gloss Engine (`src/gloss_engine.py`)
 
 **Responsibilities:**
-- Japanese morpheme tokenization using Janome
-- Dictionary lookup using Jamdict
+- Japanese morpheme tokenization using optional Janome
+- Dictionary lookup using optional Jamdict and its local database
 - Integration with lore map for project-specific terms
 - Async tokenization with callback support
 
 **Dependencies:**
-- Janome - Japanese tokenization library
-- Jamdict - Japanese-English dictionary (~50 MB, cached locally)
+- Janome and Jamdict are not required application dependencies.
+- Users can install the packages and download the dictionary database from Settings → Optional Features.
+- Missing packages or database disable gloss lookup without blocking the rest of the application.
 
 **Key Features:**
 - Lazy loading (soft-fail if dependencies missing)
@@ -759,43 +750,9 @@ state = {
 - Modal styling
 - Panel toggle animations
 
-### 10. Search Window (`search_window.py`)
+### Search and Editor UI (`web/`)
 
-**Responsibilities:**
-- Tkinter-based global search interface
-- Search across all CSV files in configured folders
-- Field-specific search (translation, source, Speaker, Entry Type, Custom Index)
-- Results display with double-click to edit
-
-**Search Fields:**
-- Translation (column 3)
-- Source (column 2)
-- Speaker (column 8)
-- Entry Type (column 9)
-- All Text Fields
-- Field Index (custom column number)
-
-### 11. Editor Window (`editor_window.py`)
-
-**Responsibilities:**
-- Tkinter-based translation/review editor
-- Single-item and batch editing modes
-- Tag highlighting and validation
-- Character limit checking
-- Integration with glossary and lore context
-- AI chat integration
-
-**Editor Modes:**
-- **Review Mode**: Process items from queues (tag, wall, dash, anach)
-- **Translate Mode**: Direct translation of selected rows
-
-**Features:**
-- Real-time character limit checking
-- Tag syntax highlighting
-- Glossary lookup on hover
-- Lore context panel
-- AI assistant panel
-- Keyboard shortcuts
+Search, review, and translation editing are parts of the Eel-hosted single-page web interface, not separate Tkinter windows. `perform_search()` handles database search, while the frontend calls `load_csv_for_translation()` to load translation rows and `apply_fix()` to save an edit.
 
 ## Data Flow
 
@@ -804,7 +761,7 @@ state = {
 ```
 User clicks "Start Scan"
     ↓
-Frontend calls eel.scan_csv()
+Frontend calls eel.start_batch_scan()
     ↓
 Python main.py spawns background thread
     ↓
@@ -830,25 +787,19 @@ Done callback fires Review Editor
 ```
 User navigates to Review/Editor tab
     ↓
-Frontend calls eel.get_review_queue()
+Frontend loads translation rows with eel.load_csv_for_translation()
     ↓
-Python returns queued items
-    ↓
-User navigates items (keyboard or buttons)
-    ↓
-Frontend calls eel.get_item_at_idx(idx)
-    ↓
-Python returns item with context (gloss, lore)
+Python returns rows and associated review/context data
     ↓
 User edits translation
     ↓
-Frontend calls eel.save_item()
+Frontend calls eel.apply_fix()
     ↓
-Python writes to CSV (with pending write batching)
+Python updates the source CSV and translation records
     ↓
 User can request AI assistance
     ↓
-Frontend calls eel.ai_chat()
+Frontend calls eel.send_ai_chat()
     ↓
 Python calls OpenRouter API
     ↓
@@ -860,9 +811,9 @@ Response displayed in AI panel
 ```
 User selects text and clicks "Translate"
     ↓
-Frontend calls eel.translate_text(text)
+Frontend requests a suggestion through the DeepL action
     ↓
-Python main.py calls DeepLClient.translate()
+Python main.py calls DeepLClient.translate() through get_deepl_suggestion()
     ↓
 DeepLClient makes HTTP request to DeepL API
     ↓
@@ -961,6 +912,7 @@ formatter_config.json (Main Config)
 ├── triggers: []             # Entry trigger strings
 ├── tag_map: {}              # Tag → simulated length
 ├── presets: {}              # Character limit presets
+├── first_line_presets: {}   # Optional first-line limits; Chatbox (NPC) reserves speaker + ": " + up to 9 timestamp chars
 ├── wall_presets: {}         # Wall limit presets
 ├── archetypes: {}           # Character archetypes (now separate file)
 ├── entry_type_rules: {}     # Entry type → tag rules
@@ -974,8 +926,6 @@ user_settings.json (User Preferences)
 ├── github_token: ""         # GitHub personal access token
 ├── sync_nickname: ""       # GitHub commit nickname
 ├── sync_auto: false         # Auto-sync enabled
-├── bible_path: ""          # Bible CSV path (per-language)
-├── glossary_path: ""       # Glossary CSV path (per-language)
 ├── assets_path: ""         # Assets directory path
 ├── theme_mode: "dark"      # Theme preference
 ├── dark_mode: true          # Dark mode enabled
@@ -1123,20 +1073,26 @@ When switching languages (e.g., from English to Arabic):
 
 ## External Dependencies
 
-### Required Python Packages
+### Required Runtime Packages
 
 ```
-eel>=0.16.0          # Python-JavaScript IPC
-requests>=2.31.0    # HTTP client for API calls
-msgpack>=1.0.0      # Message serialization
+eel>=0.16.0       # Python-JavaScript IPC
+requests>=2.31.0  # HTTP client for API calls
+msgpack>=1.0.0    # Local translation-data serialization
+Pillow>=10.0.0    # Preview-image generation
 ```
+
+`main.py` checks for the required runtime packages at startup and offers to install any that are missing.
 
 ### Optional Python Packages
 
 ```
-jamdict>=1.0.0       # Japanese-English dictionary (for gloss engine)
-janome               # Japanese tokenization (for gloss engine)
+rapidfuzz>=3.0.0  # Accelerates fuzzy matching; translation_memory.py has a fallback
+janome             # Japanese tokenizer used by optional gloss lookup
+jamdict>=1.0.0     # Dictionary package used by optional gloss lookup
 ```
+
+The Jamdict database is a separate, large download initiated explicitly from Settings → Optional Features. It is not downloaded during startup or required for other application features.
 
 ### External APIs
 
@@ -1203,7 +1159,7 @@ janome               # Japanese tokenization (for gloss engine)
 - Key: Japanese text
 - Value: Glossary lookup results
 - Lifetime: Until manual clear or application restart
-- Invalidation: Automatic when glossary files (bible.csv, glossary.csv) are modified externally; manual via `clear_gloss_cache()`
+- Invalidation: Refreshed when glossary-derived data changes; manual via `clear_gloss_cache()`
 - Note: Cleared when lore_map updates to ensure gloss window shows current lore context
 
 ### Lore Context Cache (In-Memory)
@@ -1263,9 +1219,8 @@ janome               # Japanese tokenization (for gloss engine)
 - Never logged or displayed in full
 
 ### File Access
-- Only accesses files in configured folders
-- No arbitrary file system access
-- CSV files assumed trusted (no sandbox)
+- CSV operations target configured/watched folders and files selected through the UI.
+- User-selected paths are used for application data and assets; CSV contents are treated as trusted input, not sandboxed.
 
 ### External API Calls
 - All API calls go through configured handlers
@@ -1276,7 +1231,7 @@ janome               # Japanese tokenization (for gloss engine)
 
 ### Lazy Initialization
 - LoreEngine and GlossEngine initialized on first use
-- Jamdict data downloaded on first use (~50 MB)
+- Optional Jamdict packages and dictionary data are installed/downloaded only after a user requests them in Settings → Optional Features
 - CSV files read only when accessed
 
 ### Caching

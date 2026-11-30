@@ -406,7 +406,16 @@ class ConfigManager:
                         keys_defaults = {
                             "tag_map": {},
                             "tag_display": {},
-                            "presets": {"Standard": 50},
+                            "presets": {
+                                "Standard": 50,
+                                "Chatbox": 44,
+                                "Chatbox (Pawn)": 44,
+                                "Chatbox (NPC)": 44,
+                            },
+                            "first_line_presets": {
+                                "Chatbox": 38,
+                                "Chatbox (Pawn)": 26,
+                            },
                             "wall_presets": {"Standard": 7},
                             "triggers": [],
                             "speaker_archetypes": {},
@@ -439,7 +448,16 @@ class ConfigManager:
             defaults = {
                 "tag_map": {},
                 "tag_display": {},
-                "presets": {"Standard": 50},
+                "presets": {
+                    "Standard": 50,
+                    "Chatbox": 44,
+                    "Chatbox (Pawn)": 44,
+                    "Chatbox (NPC)": 44,
+                },
+                "first_line_presets": {
+                    "Chatbox": 38,
+                    "Chatbox (Pawn)": 26,
+                },
                 "wall_presets": {"Standard": 7},
                 "triggers": [],
                 "speaker_archetypes": {},
@@ -479,6 +497,8 @@ class ConfigManager:
                     if isinstance(presets_data, dict):
                         if 'presets' in presets_data:
                             data['presets'] = presets_data['presets']
+                        if 'first_line_presets' in presets_data:
+                            data['first_line_presets'] = presets_data['first_line_presets']
                         if 'wall_presets' in presets_data:
                             data['wall_presets'] = presets_data['wall_presets']
             except (json.JSONDecodeError, IOError) as e:
@@ -531,6 +551,8 @@ class ConfigManager:
         presets_data = {}
         if 'presets' in self.config:
             presets_data['presets'] = self.config['presets']
+        if 'first_line_presets' in self.config:
+            presets_data['first_line_presets'] = self.config['first_line_presets']
         if 'wall_presets' in self.config:
             presets_data['wall_presets'] = self.config['wall_presets']
         if presets_data:
@@ -578,8 +600,16 @@ class ConfigManager:
                     # API keys - NEVER synced (stored in keys.json in project root)
                     api_keys = ["deepl_api_key", "openrouter_api_key"]
                     # Synced config files - stored separately but DO get synced
-                    synced_split_files = ["tag_map", "presets", "wall_presets", 
-                                          "speaker_archetypes", "speaker_notes", "tag_display", "preview_font"]
+                    synced_split_files = [
+                        "tag_map",
+                        "presets",
+                        "first_line_presets",
+                        "wall_presets",
+                        "speaker_archetypes",
+                        "speaker_notes",
+                        "tag_display",
+                        "preview_font",
+                    ]
                     for k in api_keys + synced_split_files:
                         to_save.pop(k, None)
                     json.dump(to_save, f, indent=4)
