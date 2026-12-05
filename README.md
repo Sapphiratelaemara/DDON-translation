@@ -53,6 +53,13 @@ https://raw.githubusercontent.com/Sapphiratelaemara/DDON-translation/refs/heads/
 https://raw.githubusercontent.com/Sapphiratelaemara/DDON-translation/refs/heads/main/Traditional%20Chinese/gmd.csv
 ```
 
+For full font coverage (including 24 px shop/UI fonts so characters like `貓` render properly instead of `□`) and Season 3.1 custom archives (`Relic Weapons`, `Transmog`, pawn lines, and newly added quests/tutorials), also install the unified launcher mod:
+
+1. Download [`Traditional Chinese/DDON_Traditional_Chinese_launcher_mod.zip`](https://github.com/Sapphiratelaemara/DDON-translation/raw/refs/heads/main/Traditional%20Chinese/DDON_Traditional_Chinese_launcher_mod.zip).
+2. In the launcher, open **Mods** / **Mod Installation**, select the zip, enable **Traditional Chinese Pack**, and click **Apply & Rebuild**.
+
+The mod applies the supplemental `packGmd` entries (`gmd_supplement.csv`) and replaces the Traditional Chinese font glyphs across `ui/gui_cmn.arc` (32 px), 30 in-game `ui/*.arc` archives (24 px `ddo_font_jpn`), and `stage/st0151/st0151.arc` (9-page 32 px), including 1,486 zero-texture Simplified-to-Traditional GFD glyph aliases so server-sent Simplified Chinese notices (e.g. `/lang cn`) and player chat render cleanly without missing-glyph boxes (`□`).
+
 ### Simplified Chinese
 🚧 Work in Progress (WIP)
 
@@ -153,7 +160,7 @@ Fixes and improvements by knowledgeable people would be very welcome!)
 | 🇧🇷 Portuguese (Brazil) | 🔄 WIP | `Portuguese (Brazil)/gmd.csv` |
 | 🇪🇸 Spanish | 🔄 WIP | `Spanish/gmd.csv` |
 | 🇨🇳 Simplified Chinese | 🔄 WIP | `Simplified Chinese/` |
-| 🇹🇼 Traditional Chinese | 🔄 WIP | `Traditional Chinese/gmd.csv` |
+| 🇹🇼 Traditional Chinese | 🔄 WIP | `Traditional Chinese/gmd.csv` + `Traditional Chinese/DDON_Traditional_Chinese_launcher_mod.zip` |
 | 🇻🇳 Vietnamese | 🔄 WIP | `Viet/gmd.csv` |
 | 🇰🇷 Korean | 🔄 WIP | `Korean/gmd.csv` + `Korean/DDON_Korean_launcher_mod.zip` |
 
