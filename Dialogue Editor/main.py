@@ -1622,13 +1622,62 @@ def get_simulated_len(text):
     return engine.get_simulated_len(text_without_stars)
 
 @eel.expose
-def rewrap_text(text, limit=None):
+def rewrap_text(text, limit=None, entry_type=None, speaker=None, preset_name=None):
     text = _raw_text(text)
     if not text:
         return text
     if limit is None:
         limit = list(cm.config.get("presets", {"Standard": 50}).values())[0]
     try:
+        entry_type_key = re.sub(r"[^a-z0-9]", "", str(entry_type or "").lower())
+        presets = cm.config.get("presets", {})
+        selected_preset_key = re.sub(
+            r"[^a-z0-9]", "", str(preset_name or "").lower()
+        )
+        chat_preset = next(
+            (
+                name
+                for name in presets
+                if re.sub(r"[^a-z0-9]", "", name.lower()) == selected_preset_key
+                and re.sub(r"[^a-z0-9]", "", name.lower()).startswith("chat")
+            ),
+            None,
+        )
+        if chat_preset is None and entry_type_key.startswith("chat"):
+            chat_preset = next(
+                (
+                    name
+                    for name in presets
+                    if re.sub(r"[^a-z0-9]", "", name.lower()) == entry_type_key
+                ),
+                None,
+            )
+            if chat_preset is None:
+                chat_preset = next(
+                    (
+                        name
+                        for name in presets
+                        if re.sub(r"[^a-z0-9]", "", name.lower()) == "chatbox"
+                    ),
+                    None,
+                )
+        if chat_preset is not None:
+            subsequent_limit = int(limit) if limit is not None else int(presets[chat_preset])
+            chat_preset_key = re.sub(r"[^a-z0-9]", "", chat_preset.lower())
+            if chat_preset_key == "chatboxnpc" or entry_type_key == "chatboxnpc":
+                speaker_name = str(speaker or "").strip()
+                speaker_width = engine.get_simulated_len(speaker_name)
+                timestamp_allowance = 9
+                first_line_limit = max(
+                    1, subsequent_limit - speaker_width - 2 - timestamp_allowance
+                )
+            else:
+                first_line_limit = int(
+                    cm.config.get("first_line_presets", {}).get(chat_preset, subsequent_limit)
+                )
+            return engine.master_tag_wrap(
+                text, subsequent_limit, first_line_limit=first_line_limit
+            )
         return engine.master_tag_wrap(text, int(limit))
     except Exception as e:
         print(f"[rewrap_text] Error: {e}")
@@ -1817,24 +1866,28 @@ def generate_preview_image(profile_name, text):
 
     try:
         
-        # Create cache key from profile_name and text
-        cache_key = f"{profile_name}:{hashlib.md5(text.encode('utf-8')).hexdigest()}"
-        
-        # Check cache
-        with _preview_cache_lock:
-            if cache_key in _preview_cache:
-                print(f"[generate_preview_image] Cache hit for {profile_name}")
-                return _preview_cache[cache_key]
-        
-        print(f"[generate_preview_image] Cache miss for {profile_name}, text={text[:50]}...")
-        cache_check_time = time.time()
-        
         # Get profile data
         profiles = get_preview_profiles()
         profile = profiles.get(profile_name)
         if not profile:
             print(f"[generate_preview_image] Profile '{profile_name}' not found. Available: {list(profiles.keys())}")
             return {"error": f"Profile '{profile_name}' not found"}
+
+        # Calibration changes affect both the rendered pixels and returned crop.
+        profile_key = json.dumps(profile, sort_keys=True, separators=(",", ":"))
+        cache_key = (
+            f"{profile_name}:{hashlib.md5(text.encode('utf-8')).hexdigest()}:"
+            f"{hashlib.md5(profile_key.encode('utf-8')).hexdigest()}"
+        )
+
+        # Check cache only after including the current profile settings.
+        with _preview_cache_lock:
+            if cache_key in _preview_cache:
+                print(f"[generate_preview_image] Cache hit for {profile_name}")
+                return _preview_cache[cache_key]
+
+        print(f"[generate_preview_image] Cache miss for {profile_name}, text={text[:50]}...")
+        cache_check_time = time.time()
         
         print(f"[generate_preview_image] Profile found: {profile}")
         print(f"[generate_preview_image] Text parameters - font_sz: {profile.get('font_sz', 14)}, line_spacing: {profile.get('line_spacing', 1)}, text_x: {profile.get('text_x', 10)}, text_y: {profile.get('text_y', 10)}")
