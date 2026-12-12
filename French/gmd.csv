@@ -4706,14 +4706,14 @@ Cet effet se cumule avec les autres soutiens aux expéditions."
 18,CONDITION_NAME_28,雷防低下,Résistance à la foudre réduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,18,,(De)Buff Names,Résistance à la foudre réduite
 19,CONDITION_NAME_29,聖防低下,Résistance sacrée réduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,19,,(De)Buff Names,Résistance sacrée réduite
 20,CONDITION_NAME_30,闇防低下,Résistance aux ténèbres réduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,20,,(De)Buff Names,Résistance aux ténèbres réduite
-21,CONDITION_NAME_31,物攻低下,Att. physique reduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,21,,(De)Buff Names,Att. physique reduite
+21,CONDITION_NAME_31,物攻低下,Atk physique reduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,21,,(De)Buff Names,Atk physique reduite
 22,CONDITION_NAME_32,物防低下,Def. physique reduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,22,,(De)Buff Names,Def. physique reduite
-23,CONDITION_NAME_33,魔攻低下,Att. magique reduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,23,,(De)Buff Names,Att. magique reduite
+23,CONDITION_NAME_33,魔攻低下,Atk magique reduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,23,,(De)Buff Names,Atk magique reduite
 24,CONDITION_NAME_34,魔防低下,Def. magique reduite,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,24,,(De)Buff Names,Def. magique reduite
 25,CONDITION_NAME_35,弱化,Affaibli,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,25,,(De)Buff Names,Affaibli
-26,CONDITION_NAME_36,物攻上昇,Att. physique augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,26,,(De)Buff Names,Att. physique augmentee
+26,CONDITION_NAME_36,物攻上昇,Atk physique augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,26,,(De)Buff Names,Atk physique augmentee
 27,CONDITION_NAME_37,物防上昇,Def. physique augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,27,,(De)Buff Names,Def. physique augmentee
-28,CONDITION_NAME_38,魔攻上昇,Att. magique augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,28,,(De)Buff Names,Att. magique augmentee
+28,CONDITION_NAME_38,魔攻上昇,Atk magique augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,28,,(De)Buff Names,Atk magique augmentee
 29,CONDITION_NAME_39,魔防上昇,Def. magique augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,29,,(De)Buff Names,Def. magique augmentee
 30,CONDITION_NAME_40,吹き飛ばし力上昇,Puiss. renvers. augmentee,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,30,,(De)Buff Names,Puiss. renvers. augmentee
 31,CONDITION_NAME_41,耐久力上昇,Endurance augmentée,ui\00_message\common\condition_name.gmd,\ui\gui_cmn.arc,gui_cmn.arc,31,,(De)Buff Names,Endurance augmentée
@@ -347225,7 +347225,7 @@ Une réinitialisation avec des Golden Gemstones active les effets suivants :
 22,CALI_MSG_TITLE_E,Button Calibration,Calibrage des boutons,ui\00_message\ui\Calibration_res_win.gmd,\ui\uGUICalibration.arc,uGUICalibration.arc,22,,Options,Calibrage des boutons
 21,CALI_MSG_TITLE_J,ボタンキャリブレーション, ,ui\00_message\ui\Calibration_res_win.gmd,\ui\uGUICalibration.arc,uGUICalibration.arc,21,,Options, 
 20,char_sel_add_newchar,新規作成,Créer,ui\00_message\ui\CharacterSelect_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,20,,Character Select Screen,Créer
-24,char_sel_affiliation_clan,所属クラン,Clan d'appartenance,ui\00_message\ui\CharacterSelect_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,24,,Character Select Screen,Clan d'appartenance
+24,char_sel_affiliation_clan,所属クラン,Clan :,ui\00_message\ui\CharacterSelect_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,24,,Character Select Screen,Clan :
 19,char_sel_announce_charover,キャラクター作成上限です,Vous avez atteint le nombre maximal de personnages.,ui\00_message\ui\CharacterSelect_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,19,,Character Select Screen,Vous avez atteint le nombre maximal de personnages.
 16,char_sel_bonus,Course,Forfait,ui\00_message\ui\CharacterSelect_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,16,,Character Select Screen,Forfait
 23,char_sel_button_clan_notice,クランへの通知設定,Paramètres des notifications de clan,ui\00_message\ui\CharacterSelect_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,23,,Character Select Screen,Paramètres des notifications de clan
@@ -347417,8 +347417,8 @@ trésor s'ouvrira."
 22,areamaster_msg_ap_thisweek,今週のポイント,Points de cette semaine,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,22,,,Points de cette semaine
 36,areamaster_msg_area_point_title,エリア名声度：<NAME AREA_NAME>,Reputation de la region : <NAME AREA_NAME>,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,36,,,Reputation de la region : <NAME AREA_NAME>
 54,areamaster_msg_area_trial,特殊条件,Épreuve,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,54,,,Épreuve
-17,areamaster_msg_areacontribution_e,エリア名声度,Réputation de la zone,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,17,,,Réputation de la zone
-18,areamaster_msg_areacontribution_j,Area Reputation,Réputation de la zone,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,18,,,Réputation de la zone
+17,areamaster_msg_areacontribution_e,エリア名声度,Reputation de la zone,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,17,,,Reputation de la zone
+18,areamaster_msg_areacontribution_j,Area Reputation, ,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,18,,, 
 48,areamaster_msg_blank,-,-,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,48,,,-
 32,areamaster_msg_bonus,Bonus,Bonus,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,32,,,Bonus
 26,areamaster_msg_bonus_point,Bonus Point,Points bonus,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,26,,,Points bonus
@@ -347496,7 +347496,7 @@ lieux."
 16,areamaster_msg_title_j,エリア説明, ,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,16,,, 
 31,areamaster_msg_total,Total,Total,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,31,,,Total
 41,areamaster_msg_undetectedquest,未公開クエスト,Quêtes à découvrir,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,41,,,Quêtes à découvrir
-23,areamaster_msg_weekly,Weekly,Hebdomadaire,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,23,,,Hebdomadaire
+23,areamaster_msg_weekly,Weekly,Hebdo.,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,23,,,Hebdo.
 46,areamaster_msg_xp,<VAL XP>,<VAL XP>,ui\00_message\ui\AreaMaster_res.gmd,\ui\uGUIAreaMaster.arc,uGUIAreaMaster.arc,46,,,<VAL XP>
 39,ARISEN_CARD_TEXT_ABILITY,Ability,Capacite,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,39,,Arisen Profile,Capacite
 80,ARISEN_CARD_TEXT_ACHIEVEMENT,アチーブメント,Succès,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,80,,Arisen Profile,Succès
@@ -347508,7 +347508,7 @@ lieux."
 82,ARISEN_CARD_TEXT_BATTLEUSENUM,戦闘使用数,Utilisation au combat,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,82,,Arisen Profile,Utilisation au combat
 66,ARISEN_CARD_TEXT_BATTLEVALUE,戦闘評価,Évaluation au combat,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,66,,Arisen Profile,Évaluation au combat
 4,ARISEN_CARD_TEXT_CARDMENU,プロフィールの編集,Modifier le profil,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,4,,Arisen Profile,Modifier le profil
-27,ARISEN_CARD_TEXT_CHANCEATK,チャンス攻力,Att. d'opportunite,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,27,,Arisen Profile,Att. d'opportunite
+27,ARISEN_CARD_TEXT_CHANCEATK,チャンス攻力,Atk opportunite,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,27,,Arisen Profile,Atk opportunite
 69,ARISEN_CARD_TEXT_CHANGEBG,背景の変更,Changer l'arrière-plan,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,69,,Arisen Profile,Changer l'arrière-plan
 71,ARISEN_CARD_TEXT_CHANGEMYTITLE,称号の変更,Changer le titre,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,71,,Arisen Profile,Changer le titre
 70,ARISEN_CARD_TEXT_CHANGEPOSE,ポーズの変更,Changer de pose,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,70,,Arisen Profile,Changer de pose
@@ -347535,7 +347535,7 @@ lieux."
 72,ARISEN_CARD_TEXT_HISTORY,History,Historique,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,72,,Arisen Profile,Historique
 79,ARISEN_CARD_TEXT_HISTORYGETACHIEVE,<VAL> を獲得しました,Succès obtenu : <VAL>,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,79,,Arisen Profile,Succès obtenu : <VAL>
 51,ARISEN_CARD_TEXT_HP,HP,PV,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,51,,Arisen Profile,PV
-78,ARISEN_CARD_TEXT_INVITEPARTY,パーティー参加,Invitations de groupe,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,78,,Arisen Profile,Invitations de groupe
+78,ARISEN_CARD_TEXT_INVITEPARTY,パーティー参加,Ouvert aux groupes,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,78,,Arisen Profile,Ouvert aux groupes
 8,ARISEN_CARD_TEXT_JOBLV,Job LV,Niveau de classe,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,8,,Arisen Profile,Niveau de classe
 37,ARISEN_CARD_TEXT_KG,<VAL>,<VAL>,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,37,,Arisen Profile,<VAL>
 74,ARISEN_CARD_TEXT_KNOCKBACK,吹き飛ばし力,Puiss. renvers.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,74,,Arisen Profile,Puiss. renvers.
@@ -347544,15 +347544,15 @@ lieux."
 65,ARISEN_CARD_TEXT_LOOKSVALUE,外見評価,Note d'apparence,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,65,,Arisen Profile,Note d'apparence
 10,ARISEN_CARD_TEXT_LV,LV.,LVL,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,10,,Arisen Profile,LVL
 73,ARISEN_CARD_TEXT_MAGIC,魔力,Magie,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,73,,Arisen Profile,Magie
-22,ARISEN_CARD_TEXT_MAGICALATK,魔法攻撃力,Att. magi.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,22,,Arisen Profile,Att. magi.
-24,ARISEN_CARD_TEXT_MAGICALDEF,魔法防御力,Def. magi.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,24,,Arisen Profile,Def. magi.
+22,ARISEN_CARD_TEXT_MAGICALATK,魔法攻撃力,Atk magique,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,22,,Arisen Profile,Atk magique
+24,ARISEN_CARD_TEXT_MAGICALDEF,魔法防御力,Def. magique,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,24,,Arisen Profile,Def. magique
 7,ARISEN_CARD_TEXT_MEMBER,メンバー数,Membres,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,7,,Arisen Profile,Membres
 53,ARISEN_CARD_TEXT_NOJOIN,クランには所属していません。,N'appartient à aucun clan.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,53,,Arisen Profile,N'appartient à aucun clan.
 41,ARISEN_CARD_TEXT_NORMALSKILL,ノーマルスキル,Compétences de base,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,41,,Arisen Profile,Compétences de base
 75,ARISEN_CARD_TEXT_NOSKILL,なし,Aucun,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,75,,Arisen Profile,Aucun
 77,ARISEN_CARD_TEXT_NOTITLE,称号設定なし,Aucun titre defini,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,77,,Arisen Profile,Aucun titre defini
 85,ARISEN_CARD_TEXT_NOWRENTAL,レンタル中,En cours de location,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,85,,Arisen Profile,En cours de location
-25,ARISEN_CARD_TEXT_OFFENCE,Offence,Att.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,25,,Arisen Profile,Att.
+25,ARISEN_CARD_TEXT_OFFENCE,Offence,Atk,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,25,,Arisen Profile,Atk
 58,ARISEN_CARD_TEXT_OHTER,その他,Joueurs,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,58,,Arisen Profile,Joueurs
 59,ARISEN_CARD_TEXT_ORBTITLE,- Dedication Orb -,- Orbe de devotion -,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,59,,Arisen Profile,- Orbe de devotion -
 49,ARISEN_CARD_TEXT_OWNER,覚者：,Arisen :,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,49,,Arisen Profile,Arisen :
@@ -347560,7 +347560,7 @@ lieux."
 2,ARISEN_CARD_TEXT_PAWNCARD,Pawn Profile,Profil du Pawn,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,2,,Arisen Profile,Profil du Pawn
 3,ARISEN_CARD_TEXT_PAWNCARDJP,ポーンプロフィール,Profil du pion,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,3,,Arisen Profile,Profil du pion
 44,ARISEN_CARD_TEXT_PHARMACY,生産作業スピード,Vitesse de fabrication,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,44,,Arisen Profile,Vitesse de fabrication
-21,ARISEN_CARD_TEXT_PHYSICALATK,物理攻撃力,Att. phys.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,21,,Arisen Profile,Att. phys.
+21,ARISEN_CARD_TEXT_PHYSICALATK,物理攻撃力,Atk phys.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,21,,Arisen Profile,Atk phys.
 23,ARISEN_CARD_TEXT_PHYSICALDEF,物理防御力,Def. phys.,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,23,,Arisen Profile,Def. phys.
 87,ARISEN_CARD_TEXT_PLAYABLEJOB,遊びたいジョブ,Classe préférée,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,87,,Arisen Profile,Classe préférée
 9,ARISEN_CARD_TEXT_PROFILE,Profile,Profil,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,9,,Arisen Profile,Profil
@@ -347583,7 +347583,7 @@ lieux."
 14,ARISEN_CARD_TEXT_TABPROFILE,プロフィール,Profil,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,14,,Arisen Profile,Profil
 16,ARISEN_CARD_TEXT_TABSKILLABI,スキル・アビリティ,Competences / Passifs,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,16,,Arisen Profile,Competences / Passifs
 15,ARISEN_CARD_TEXT_TABSTATUS,ステータス,Statut,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,15,,Arisen Profile,Statut
-28,ARISEN_CARD_TEXT_TIREDATK,疲労攻力,Att. d'epuisement,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,28,,Arisen Profile,Att. d'epuisement
+28,ARISEN_CARD_TEXT_TIREDATK,疲労攻力,Atk epuisement,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,28,,Arisen Profile,Atk epuisement
 76,ARISEN_CARD_TEXT_TITLE,称号,Titre,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,76,,Arisen Profile,Titre
 61,ARISEN_CARD_TEXT_TOTALVALUE,総合評価,Évaluation générale,ui\00_message\ui\ArisenCard.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,61,,Arisen Profile,Évaluation générale
 0,arisenpop_bg_change,背景の設定,Changer l'arrière-plan,ui\00_message\ui\ArisenCard_pop.gmd,\ui\uGUIArisenCardPop.arc,uGUIArisenCardPop.arc,0,,Arisen Profile,Changer l'arrière-plan
@@ -347617,8 +347617,8 @@ lieux."
 66,ARISEN_CARD_TEXT_BATTLEVALUE,冒険平均評価,Moyenne de combat,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,66,,Arisen Profile,Moyenne de combat
 4,ARISEN_CARD_TEXT_CARDMENU,プロフィールの編集,Modifier le profil,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,4,,Arisen Profile,Modifier le profil
 4,ARISEN_CARD_TEXT_CARDMENU,プロフィールの編集,Modifier le profil,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,4,,Arisen Profile,Modifier le profil
-27,ARISEN_CARD_TEXT_CHANCEATK,チャンス攻力,Att. d'opportunite,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,27,,Arisen Profile,Att. d'opportunite
-27,ARISEN_CARD_TEXT_CHANCEATK,チャンス攻力,Att. d'opportunite,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,27,,Arisen Profile,Att. d'opportunite
+27,ARISEN_CARD_TEXT_CHANCEATK,チャンス攻力,Atk opportunite,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,27,,Arisen Profile,Atk opportunite
+27,ARISEN_CARD_TEXT_CHANCEATK,チャンス攻力,Atk opportunite,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,27,,Arisen Profile,Atk opportunite
 69,ARISEN_CARD_TEXT_CHANGEBG,背景の変更,Changer l'arrière-plan,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,69,,Arisen Profile,Changer l'arrière-plan
 69,ARISEN_CARD_TEXT_CHANGEBG,背景の変更,Changer l'arrière-plan,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,69,,Arisen Profile,Changer l'arrière-plan
 71,ARISEN_CARD_TEXT_CHANGEMYTITLE,称号の変更,Changer le titre,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,71,,Arisen Profile,Changer le titre
@@ -347673,8 +347673,8 @@ lieux."
 79,ARISEN_CARD_TEXT_HISTORYGETACHIEVE,<VAL> を獲得しました,Succès obtenu : <VAL>,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,79,,Arisen Profile,Succès obtenu : <VAL>
 51,ARISEN_CARD_TEXT_HP,HP,PV,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,51,,Arisen Profile,PV
 51,ARISEN_CARD_TEXT_HP,HP,PV,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,51,,Arisen Profile,PV
-78,ARISEN_CARD_TEXT_INVITEPARTY,パーティー参加,Invitations de groupe,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,78,,Arisen Profile,Invitations de groupe
-78,ARISEN_CARD_TEXT_INVITEPARTY,パーティー参加,Invitations de groupe,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,78,,Arisen Profile,Invitations de groupe
+78,ARISEN_CARD_TEXT_INVITEPARTY,パーティー参加,Ouvert aux groupes,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,78,,Arisen Profile,Ouvert aux groupes
+78,ARISEN_CARD_TEXT_INVITEPARTY,パーティー参加,Ouvert aux groupes,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,78,,Arisen Profile,Ouvert aux groupes
 8,ARISEN_CARD_TEXT_JOBLV,Job LV,Niveau de classe,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,8,,Arisen Profile,Niveau de classe
 8,ARISEN_CARD_TEXT_JOBLV,Job LV,Niveau de classe,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,8,,Arisen Profile,Niveau de classe
 37,ARISEN_CARD_TEXT_KG,<VAL>,<VAL>,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,37,,Arisen Profile,<VAL>
@@ -347693,10 +347693,10 @@ lieux."
 10,ARISEN_CARD_TEXT_LV,LV.,LVL,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,10,,Arisen Profile,LVL
 73,ARISEN_CARD_TEXT_MAGIC,魔力,Magie,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,73,,Arisen Profile,Magie
 73,ARISEN_CARD_TEXT_MAGIC,魔力,Magie,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,73,,Arisen Profile,Magie
-22,ARISEN_CARD_TEXT_MAGICALATK,魔法攻撃力,Att. magi.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,22,,Arisen Profile,Att. magi.
-22,ARISEN_CARD_TEXT_MAGICALATK,魔法攻撃力,Att. magi.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,22,,Arisen Profile,Att. magi.
-24,ARISEN_CARD_TEXT_MAGICALDEF,魔法防御力,Def. magi.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,24,,Arisen Profile,Def. magi.
-24,ARISEN_CARD_TEXT_MAGICALDEF,魔法防御力,Def. magi.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,24,,Arisen Profile,Def. magi.
+22,ARISEN_CARD_TEXT_MAGICALATK,魔法攻撃力,Atk magique,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,22,,Arisen Profile,Atk magique
+22,ARISEN_CARD_TEXT_MAGICALATK,魔法攻撃力,Atk magique,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,22,,Arisen Profile,Atk magique
+24,ARISEN_CARD_TEXT_MAGICALDEF,魔法防御力,Def. magique,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,24,,Arisen Profile,Def. magique
+24,ARISEN_CARD_TEXT_MAGICALDEF,魔法防御力,Def. magique,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,24,,Arisen Profile,Def. magique
 7,ARISEN_CARD_TEXT_MEMBER,メンバー数,Membres,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,7,,Arisen Profile,Membres
 7,ARISEN_CARD_TEXT_MEMBER,メンバー数,Membres,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,7,,Arisen Profile,Membres
 90,ARISEN_CARD_TEXT_NLV,Next,Suivant,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,90,,Arisen Profile,Suivant
@@ -347713,8 +347713,8 @@ lieux."
 77,ARISEN_CARD_TEXT_NOTITLE,称号設定なし,Aucun titre defini,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,77,,Arisen Profile,Aucun titre defini
 85,ARISEN_CARD_TEXT_NOWRENTAL,レンタル中,En cours de location,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,85,,Arisen Profile,En cours de location
 85,ARISEN_CARD_TEXT_NOWRENTAL,レンタル中,En cours de location,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,85,,Arisen Profile,En cours de location
-25,ARISEN_CARD_TEXT_OFFENCE,Attack,Att.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,25,,Arisen Profile,Att.
-25,ARISEN_CARD_TEXT_OFFENCE,Attack,Att.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,25,,Arisen Profile,Att.
+25,ARISEN_CARD_TEXT_OFFENCE,Attack,Atk,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,25,,Arisen Profile,Atk
+25,ARISEN_CARD_TEXT_OFFENCE,Attack,Atk,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,25,,Arisen Profile,Atk
 58,ARISEN_CARD_TEXT_OHTER,その他,Autre,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,58,,Arisen Profile,Autre
 58,ARISEN_CARD_TEXT_OHTER,その他,Autre,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,58,,Arisen Profile,Autre
 59,ARISEN_CARD_TEXT_ORBTITLE,- Orb Tree -,- Arbre des orbes -,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,59,,Arisen Profile,- Arbre des orbes -
@@ -347741,8 +347741,8 @@ lieux."
 101,ARISEN_CARD_TEXT_PAWNTHINK_TOTALNUM,育成LV,Niveau d'entraînement,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,101,,Arisen Profile,Niveau d'entraînement
 44,ARISEN_CARD_TEXT_PHARMACY,生産作業スピード,Vitesse de fabrication,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,44,,Arisen Profile,Vitesse de fabrication
 44,ARISEN_CARD_TEXT_PHARMACY,生産作業スピード,Vitesse de fabrication,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,44,,Arisen Profile,Vitesse de fabrication
-21,ARISEN_CARD_TEXT_PHYSICALATK,物理攻撃力,Att. phys.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,21,,Arisen Profile,Att. phys.
-21,ARISEN_CARD_TEXT_PHYSICALATK,物理攻撃力,Att. phys.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,21,,Arisen Profile,Att. phys.
+21,ARISEN_CARD_TEXT_PHYSICALATK,物理攻撃力,Atk phys.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,21,,Arisen Profile,Atk phys.
+21,ARISEN_CARD_TEXT_PHYSICALATK,物理攻撃力,Atk phys.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,21,,Arisen Profile,Atk phys.
 23,ARISEN_CARD_TEXT_PHYSICALDEF,物理防御力,Def. phys.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,23,,Arisen Profile,Def. phys.
 23,ARISEN_CARD_TEXT_PHYSICALDEF,物理防御力,Def. phys.,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,23,,Arisen Profile,Def. phys.
 87,ARISEN_CARD_TEXT_PLAYABLEJOB,遊びたいジョブ,Classe préférée,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,87,,Arisen Profile,Classe préférée
@@ -347803,8 +347803,8 @@ lieux."
 16,ARISEN_CARD_TEXT_TABSKILLABI,スキル・アビリティ,Competences / Passifs,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,16,,Arisen Profile,Competences / Passifs
 15,ARISEN_CARD_TEXT_TABSTATUS,ステータス,Statut,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,15,,Arisen Profile,Statut
 15,ARISEN_CARD_TEXT_TABSTATUS,ステータス,Statut,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,15,,Arisen Profile,Statut
-28,ARISEN_CARD_TEXT_TIREDATK,疲労攻力,Att. d'epuisement,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,28,,Arisen Profile,Att. d'epuisement
-28,ARISEN_CARD_TEXT_TIREDATK,疲労攻力,Att. d'epuisement,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,28,,Arisen Profile,Att. d'epuisement
+28,ARISEN_CARD_TEXT_TIREDATK,疲労攻力,Atk epuisement,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,28,,Arisen Profile,Atk epuisement
+28,ARISEN_CARD_TEXT_TIREDATK,疲労攻力,Atk epuisement,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,28,,Arisen Profile,Atk epuisement
 76,ARISEN_CARD_TEXT_TITLE,称号,Titre,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,76,,Arisen Profile,Titre
 76,ARISEN_CARD_TEXT_TITLE,称号,Titre,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIPawnThinkList.arc,uGUIPawnThinkList.arc,76,,Arisen Profile,Titre
 61,ARISEN_CARD_TEXT_TOTALVALUE,総合評価,Évaluation générale,ui\00_message\ui\ArisenCard_win.gmd,\ui\uGUIArisenCard.arc,uGUIArisenCard.arc,61,,Arisen Profile,Évaluation générale
@@ -350394,7 +350394,7 @@ seront remis à zéro à la prochaine session."
 22,party_list_object,Object,Objet,ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,22,,,Objet
 37,party_list_party_link,（合流中）,(Regroupement en cours),ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,37,,,(Regroupement en cours)
 23,party_list_pawn,Pawn,Pion,ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,23,,,Pion
-32,party_list_pawn_joblv,ジョブ／クラフトレベル,Classe / Niveau de fabrication,ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,32,,,Classe / Niveau de fabrication
+32,party_list_pawn_joblv,ジョブ／クラフトレベル,Classe / Niveau d'artisanat,ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,32,,,Classe / Niveau d'artisanat
 41,party_list_pl_name_empty,(指定なし),(Aucun),ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,41,,,(Aucun)
 7,party_list_pl_search,プレイヤー検索,Rechercher un joueur,ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,7,,,Rechercher un joueur
 40,party_list_pl_search_notfound,一致する情報は見つかりませんでした,Aucun résultat correspondant.,ui\00_message\ui\PartyList_res.gmd,\ui\uGUIPartyList.arc,uGUIPartyList.arc,40,,,Aucun résultat correspondant.
@@ -352972,7 +352972,7 @@ ne peuvent pas être acceptées, car elles sont verrouillées."
 43,msg_ShopTitle_Charges43,ロストポーンの救出可能！,Vous pouvez secourir vos Pawns perdus !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,43,,Shop,Vous pouvez secourir vos Pawns perdus !
 44,msg_ShopTitle_Charges44,獲得スコア%s倍！,Score de victoire multiplie par %s !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,44,,Shop,Score de victoire multiplie par %s !
 45,msg_ShopTitle_Charges45,発動中,Actif,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,45,,Shop,Actif
-46,msg_ShopTitle_Charges46,格納チェストの引出し%dが使用可能！,Compartiment %d du coffre de stockage disponible !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,46,,Shop,Compartiment %d du coffre de stockage disponible !
+46,msg_ShopTitle_Charges46,格納チェストの引出し%dが使用可能！,Coffre %d disponible !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,46,,Shop,Coffre %d disponible !
 47,msg_ShopTitle_Charges47,自動復活中！,Resurrection automatique !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,47,,Shop,Resurrection automatique !
 48,msg_ShopTitle_Charges48,自動入力アシスト！,Assistance automatique aux commandes !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,48,,Shop,Assistance automatique aux commandes !
 49,msg_ShopTitle_Charges49,被ダメージ軽減！,Degats reduits !,ui\00_message\ui\ShopTitleCharges_res.gmd,\ui\gui_cmn.arc,gui_cmn.arc,49,,Shop,Degats reduits !
@@ -353068,7 +353068,7 @@ nécessaires depuis le coffre de stockage !"
 5,warehouse_chara_select_title,キャラクターを選択してください,Veuillez selectionner le personnage.,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,5,,,Veuillez selectionner le personnage.
 6,warehouse_gm_reward,GM最終報酬受け取り,Recevoir la récompense finale de GM,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,6,,,Recevoir la récompense finale de GM
 2,warehouse_item,引き出す / 預ける,Retirer / Déposer,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,2,,,Retirer / Déposer
-3,warehouse_reward,報酬受け取り,Récupérer les récompenses,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,3,,,Récupérer les récompenses
+3,warehouse_reward,報酬受け取り,Récompenses de quêtes,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,3,,,Récompenses de quêtes
 4,warehouse_status,装備変更,Changer l'équipement,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,4,,,Changer l'équipement
 0,warehouse_title,Menu,Menu,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,0,,,Menu
 1,warehouse_title_sub,メニュー, ,ui\00_message\ui\WarehouseSelect_res.gmd,\ui\uGUIWarehouseSelect.arc,uGUIWarehouseSelect.arc,1,,, 
@@ -355559,9 +355559,7 @@ de votre liste noire ?",ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_c
 de votre liste noire ?"
 357,ana_box_disable,拡張枠は使用できません,L'extension du stockage ne peut pas être utilisée.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,357,,,L'extension du stockage ne peut pas être utilisée.
 305,ana_box_err_exspace,＜<OPCS>＞の発動中に使用可能となります,Disponible avec l'effet « <OPCS> ».,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,305,,,Disponible avec l'effet « <OPCS> ».
-509,ana_box_err_exspace1,格納チェスト引出し<VAL>は＜<OPCS>＞の発動中に使用可能となります,"Le compartiment <VAL> du coffre de stockage
-est utilisable lorsque <OPCS> est actif.",ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,509,,,"Le compartiment <VAL> du coffre de stockage
-est utilisable lorsque <OPCS> est actif."
+509,ana_box_err_exspace1,格納チェスト引出し<VAL>は＜<OPCS>＞の発動中に使用可能となります,Le coffre <VAL> est utilisable lorsque <OPCS> est actif.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,509,,,Le coffre <VAL> est utilisable lorsque <OPCS> est actif.
 514,ana_camera_angle_limit,装備判定により、撮影アングルが制限されました,L'angle de tir est limité par les caractéristiques de l'équipement.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,514,,,L'angle de tir est limité par les caractéristiques de l'équipement.
 236,ana_cantchange,その項目は変更できません,Ce paramètre ne peut pas être modifié.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,236,,,Ce paramètre ne peut pas être modifié.
 359,ana_change_cancel,"変更をキャンセルします
@@ -356098,9 +356096,7 @@ Confirmer ?"
 273,ana_itembox_submenu_tooltip_sendbox_ng_stack,アイテムスタック数を超えています,Le total dépasserait la limite d'empilement.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,273,,,Le total dépasserait la limite d'empilement.
 489,ana_itembox_submenu_tooltip_senditempost,アイテムポストには送れません,Impossible de l'envoyer à Item Post.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,489,,,Impossible de l'envoyer à Item Post.
 271,ana_itembox_submenu_tooltip_sendspbox_nonsp,＜<OPCS>＞の発動中に使用可能となります,Disponible avec l'effet « <OPCS> ».,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,271,,,Disponible avec l'effet « <OPCS> ».
-508,ana_itembox_submenu_tooltip_sendspbox_nonsp1,格納チェスト引出し<VAL>は＜<OPCS>＞の発動中に使用可能となります,"Le compartiment <VAL> du coffre de stockage
-est utilisable lorsque <OPCS> est actif.",ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,508,,,"Le compartiment <VAL> du coffre de stockage
-est utilisable lorsque <OPCS> est actif."
+508,ana_itembox_submenu_tooltip_sendspbox_nonsp1,格納チェスト引出し<VAL>は＜<OPCS>＞の発動中に使用可能となります,Le coffre <VAL> est utilisable lorsque <OPCS> est actif.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,508,,,Le coffre <VAL> est utilisable lorsque <OPCS> est actif.
 348,ana_job_release_order_start,新ジョブ「<VAL>」の習得試練を開始しました,La commande de classe « <VAL> » est désormais disponible.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,348,,,La commande de classe « <VAL> » est désormais disponible.
 583,ana_jobmaster_order_report,達成済みのジョブ修練をジョブマスターに報告しました,Les entraînements de classe terminés ont été signalés au maître de classe.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,583,,,Les entraînements de classe terminés ont été signalés au maître de classe.
 351,ana_join_disable_discondition,募集条件を満たしていません,Vous ne remplissez pas les conditions de recrutement.,ui\00_message\ui\common_dialog.gmd,\ui\gui_cmn.arc,gui_cmn.arc,351,,,Vous ne remplissez pas les conditions de recrutement.
@@ -358184,9 +358180,9 @@ stockage insuffisant."
 27,status_gain_total,合計,Total,ui\00_message\ui\equip_status_win.gmd,\ui\uGUICharacter.arc,uGUICharacter.arc,27,,,Total
 27,status_gain_total,合計,Total,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPopItemSelect.arc,uGUIPopItemSelect.arc,27,,,Total
 27,status_gain_total,合計,Total,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPresetEquip.arc,uGUIPresetEquip.arc,27,,,Total
-7,status_heading_attack_status,Attack,Att.,ui\00_message\ui\equip_status_win.gmd,\ui\uGUICharacter.arc,uGUICharacter.arc,7,,,Att.
-7,status_heading_attack_status,Attack,Att.,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPopItemSelect.arc,uGUIPopItemSelect.arc,7,,,Att.
-7,status_heading_attack_status,Attack,Att.,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPresetEquip.arc,uGUIPresetEquip.arc,7,,,Att.
+7,status_heading_attack_status,Attack,Atk,ui\00_message\ui\equip_status_win.gmd,\ui\uGUICharacter.arc,uGUICharacter.arc,7,,,Atk
+7,status_heading_attack_status,Attack,Atk,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPopItemSelect.arc,uGUIPopItemSelect.arc,7,,,Atk
+7,status_heading_attack_status,Attack,Atk,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPresetEquip.arc,uGUIPresetEquip.arc,7,,,Atk
 6,status_heading_base_status,General,General,ui\00_message\ui\equip_status_win.gmd,\ui\uGUICharacter.arc,uGUICharacter.arc,6,,,General
 6,status_heading_base_status,General,General,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPopItemSelect.arc,uGUIPopItemSelect.arc,6,,,General
 6,status_heading_base_status,General,General,ui\00_message\ui\equip_status_win.gmd,\ui\uGUIPresetEquip.arc,uGUIPresetEquip.arc,6,,,General
@@ -359239,9 +359235,9 @@ renvoyé)."
 5,option_sheathe,しまう,Stocker,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,5,,,Stocker
 5,option_sheathe,しまう,Stocker,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,5,,,Stocker
 5,option_sheathe,しまう,Stocker,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,5,,,Stocker
-91,option_targeting_deposit_ex_0,格納チェスト引出し,Tiroir de boîte de stockage,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,91,,,Tiroir de boîte de stockage
-91,option_targeting_deposit_ex_0,格納チェスト引出し,Tiroir de boîte de stockage,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,91,,,Tiroir de boîte de stockage
-91,option_targeting_deposit_ex_0,格納チェスト引出し,Tiroir de boîte de stockage,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,91,,,Tiroir de boîte de stockage
+91,option_targeting_deposit_ex_0,格納チェスト引出し,Coffre,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,91,,,Coffre
+91,option_targeting_deposit_ex_0,格納チェスト引出し,Coffre,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,91,,,Coffre
+91,option_targeting_deposit_ex_0,格納チェスト引出し,Coffre,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,91,,,Coffre
 75,option_targeting_deposit_ex_1,格納チェスト（拡張枠）,Coffre (etendu),ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,75,,,Coffre (etendu)
 75,option_targeting_deposit_ex_1,格納チェスト（拡張枠）,Coffre (etendu),ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,75,,,Coffre (etendu)
 75,option_targeting_deposit_ex_1,格納チェスト（拡張枠）,Coffre (etendu),ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,75,,,Coffre (etendu)
@@ -359278,9 +359274,9 @@ renvoyé)."
 3,option_use,使う,Utiliser,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,3,,,Utiliser
 3,option_use,使う,Utiliser,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,3,,,Utiliser
 3,option_use,使う,Utiliser,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,3,,,Utiliser
-90,pulldown_deposit_ex_0,<COL DAEEF3>格納チェスト引出し%s</COL>,<COL DAEEF3>Compartiment %s du coffre</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,90,,,<COL DAEEF3>Compartiment %s du coffre</COL>
-90,pulldown_deposit_ex_0,<COL DAEEF3>格納チェスト引出し%s</COL>,<COL DAEEF3>Compartiment %s du coffre</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,90,,,<COL DAEEF3>Compartiment %s du coffre</COL>
-90,pulldown_deposit_ex_0,<COL DAEEF3>格納チェスト引出し%s</COL>,<COL DAEEF3>Compartiment %s du coffre</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,90,,,<COL DAEEF3>Compartiment %s du coffre</COL>
+90,pulldown_deposit_ex_0,<COL DAEEF3>格納チェスト引出し%s</COL>,<COL DAEEF3>Coffre %s</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,90,,,<COL DAEEF3>Coffre %s</COL>
+90,pulldown_deposit_ex_0,<COL DAEEF3>格納チェスト引出し%s</COL>,<COL DAEEF3>Coffre %s</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,90,,,<COL DAEEF3>Coffre %s</COL>
+90,pulldown_deposit_ex_0,<COL DAEEF3>格納チェスト引出し%s</COL>,<COL DAEEF3>Coffre %s</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,90,,,<COL DAEEF3>Coffre %s</COL>
 65,pulldown_deposit_ex_1,<COL DAEEF3>格納チェスト（拡張枠）</COL>,<COL DAEEF3>Coffre de stockage (étendu)</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIItem01.arc,uGUIItem01.arc,65,,,<COL DAEEF3>Coffre de stockage (étendu)</COL>
 65,pulldown_deposit_ex_1,<COL DAEEF3>格納チェスト（拡張枠）</COL>,<COL DAEEF3>Coffre de stockage (étendu)</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIPPShop.arc,uGUIPPShop.arc,65,,,<COL DAEEF3>Coffre de stockage (étendu)</COL>
 65,pulldown_deposit_ex_1,<COL DAEEF3>格納チェスト（拡張枠）</COL>,<COL DAEEF3>Coffre de stockage (étendu)</COL>,ui\00_message\ui\item_strage_box.gmd,\ui\uGUIShop.arc,uGUIShop.arc,65,,,<COL DAEEF3>Coffre de stockage (étendu)</COL>
@@ -359435,14 +359431,14 @@ ses informations supplémentaires.)"
 16,ITEM_WORK_17,「雷防低下」解消,Ôte malus Rés. foudre,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,16,,Item Effect,Ôte malus Rés. foudre
 17,ITEM_WORK_18,「聖防低下」解消,Ôte malus Rés. sacré,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,17,,Item Effect,Ôte malus Rés. sacré
 18,ITEM_WORK_19,「闇防低下」解消,Ôte malus Rés. ténèbres,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,18,,Item Effect,Ôte malus Rés. ténèbres
-19,ITEM_WORK_20,「物攻低下」解消,Ôte malus Att. phys.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,19,,Item Effect,Ôte malus Att. phys.
+19,ITEM_WORK_20,「物攻低下」解消,Ôte malus Atk phys.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,19,,Item Effect,Ôte malus Atk phys.
 20,ITEM_WORK_21,「物防低下」解消,Ôte malus Def. phys.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,20,,Item Effect,Ôte malus Def. phys.
-21,ITEM_WORK_22,「魔攻低下」解消,Ôte malus Att. magi.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,21,,Item Effect,Ôte malus Att. magi.
-22,ITEM_WORK_23,「魔防低下」解消,Ôte malus Def. magi.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,22,,Item Effect,Ôte malus Def. magi.
-23,ITEM_WORK_24,「物攻上昇」付加,Att. phys. +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,23,,Item Effect,Att. phys. +
+21,ITEM_WORK_22,「魔攻低下」解消,Ôte malus Atk magique,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,21,,Item Effect,Ôte malus Atk magique
+22,ITEM_WORK_23,「魔防低下」解消,Ôte malus Def. magique,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,22,,Item Effect,Ôte malus Def. magique
+23,ITEM_WORK_24,「物攻上昇」付加,Atk phys. +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,23,,Item Effect,Atk phys. +
 24,ITEM_WORK_25,「物防上昇」付加,Def. phys. +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,24,,Item Effect,Def. phys. +
-25,ITEM_WORK_26,「魔攻上昇」付加,Att. magi. +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,25,,Item Effect,Att. magi. +
-26,ITEM_WORK_27,「魔防上昇」付加,Def. magi. +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,26,,Item Effect,Def. magi. +
+25,ITEM_WORK_26,「魔攻上昇」付加,Atk magique +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,25,,Item Effect,Atk magique +
+26,ITEM_WORK_27,「魔防上昇」付加,Def. magique +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,26,,Item Effect,Def. magique +
 27,ITEM_WORK_28,「吹き飛ばし力上昇」付加,Puiss. renvers. +,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,27,,Item Effect,Puiss. renvers. +
 28,ITEM_WORK_29,「耐久力上昇」付加,Augmente l'endurance,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,28,,Item Effect,Augmente l'endurance
 29,ITEM_WORK_30,「生命治癒力上昇」付加,Augmente la limite de récup.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,29,,Item Effect,Augmente la limite de récup.
@@ -359502,8 +359498,8 @@ draconique",ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail
 draconique"
 68,ITEM_WORK_142,冒険をしやすくする,Facilite l'aventure,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,68,,Item Effect,Facilite l'aventure
 69,ITEM_WORK_143,PP入手,Obtention de PP,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,69,,Item Effect,Obtention de PP
-70,ITEM_WORK_144,AttackStatus,Statut Att.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,70,,Item Effect,Statut Att.
-71,ITEM_WORK_145,「全攻撃能力上昇」付加,Fort bonus d'Att.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,71,,Item Effect,Fort bonus d'Att.
+70,ITEM_WORK_144,AttackStatus,Statut Atk,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,70,,Item Effect,Statut Atk
+71,ITEM_WORK_145,「全攻撃能力上昇」付加,Fort bonus d'Atk,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,71,,Item Effect,Fort bonus d'Atk
 72,ITEM_WORK_146,「全防御能力上昇」付加,Fort bonus de Def.,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,72,,Item Effect,Fort bonus de Def.
 73,ITEM_WORK_147,「闇炎」解消,Soigne les flammes ténébreuses,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,73,,Item Effect,Soigne les flammes ténébreuses
 74,ITEM_WORK_148,「呪い」解消,Dissipe la malédiction,ui\00_message\ui\item_work.gmd,\ui\uGUIPopDetail01.arc,uGUIPopDetail01.arc,74,,Item Effect,Dissipe la malédiction
@@ -359513,18 +359509,18 @@ draconique"
 0,JMMH_MSG_ALLTASK_CLEAR_STR,課題を達成し、ジョブマスターに報告しました,Tâche terminée et signalée au Job Master.,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,0,,Job Master,Tâche terminée et signalée au Job Master.
 4,JMMH_MSG_BEAT_STR,<VAL LV>以上の<NAME ENEMY>を倒せ！,Niveau <VAL LV> ou supérieur : vaincre <NAME ENEMY> !,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,4,,Job Master,Niveau <VAL LV> ou supérieur : vaincre <NAME ENEMY> !
 4,JMMH_MSG_BEAT_STR,<VAL LV>以上の<NAME ENEMY>を倒せ！,Niveau <VAL LV> ou supérieur : vaincre <NAME ENEMY> !,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,4,,Job Master,Niveau <VAL LV> ou supérieur : vaincre <NAME ENEMY> !
-11,JMMH_MSG_CUSTOM_SKILL_STR,カスタムスキル,Compétence active,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,11,,Job Master,Compétence active
-11,JMMH_MSG_CUSTOM_SKILL_STR,カスタムスキル,Compétence active,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,11,,Job Master,Compétence active
+11,JMMH_MSG_CUSTOM_SKILL_STR,カスタムスキル,Compétences actives,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,11,,Job Master,Compétences actives
+11,JMMH_MSG_CUSTOM_SKILL_STR,カスタムスキル,Compétences actives,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,11,,Job Master,Compétences actives
 17,JMMH_MSG_ENEMY_LEVEL_STR,以上のオーブエネミーを倒せ！,Éliminez les ennemis porteurs de Blood Orbs !,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,17,,Job Master,Éliminez les ennemis porteurs de Blood Orbs !
 17,JMMH_MSG_ENEMY_LEVEL_STR,以上のオーブエネミーを倒せ！,Éliminez les ennemis porteurs de Blood Orbs !,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,17,,Job Master,Éliminez les ennemis porteurs de Blood Orbs !
 5,JMMH_MSG_EQUIP_STR,を装備しろ！,Équipez-le !,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,5,,Job Master,Équipez-le !
 5,JMMH_MSG_EQUIP_STR,を装備しろ！,Équipez-le !,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,5,,Job Master,Équipez-le !
 22,JMMH_MSG_JOB_CHANGE_ENABLE,転職できるようになりました,Changement de classe disponible.,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,22,,Job Master,Changement de classe disponible.
 22,JMMH_MSG_JOB_CHANGE_ENABLE,転職できるようになりました,Changement de classe disponible.,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,22,,Job Master,Changement de classe disponible.
-7,JMMH_MSG_JOB_MASTER_STR,Job Master,Maître de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,7,,Job Master,Maître de classe
-7,JMMH_MSG_JOB_MASTER_STR,Job Master,Maître de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,7,,Job Master,Maître de classe
-8,JMMH_MSG_JOB_MASTER_STR_JP,ジョブマスター,Maître de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,8,,Job Master,Maître de classe
-8,JMMH_MSG_JOB_MASTER_STR_JP,ジョブマスター,Maître de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,8,,Job Master,Maître de classe
+7,JMMH_MSG_JOB_MASTER_STR,Job Master,Maitre de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,7,,Job Master,Maitre de classe
+7,JMMH_MSG_JOB_MASTER_STR,Job Master,Maitre de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,7,,Job Master,Maitre de classe
+8,JMMH_MSG_JOB_MASTER_STR_JP,ジョブマスター,Maitre de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,8,,Job Master,Maitre de classe
+8,JMMH_MSG_JOB_MASTER_STR_JP,ジョブマスター,Maitre de classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,8,,Job Master,Maitre de classe
 20,JMMH_MSG_JOB_STR,ジョブ,Classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,20,,Job Master,Classe
 20,JMMH_MSG_JOB_STR,ジョブ,Classe,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobMaster.arc,uGUIJobMaster.arc,20,,Job Master,Classe
 1,JMMH_MSG_LV_STR,LV.,LVL,ui\00_message\ui\jmaster_hb.gmd,\ui\uGUIJobExam.arc,uGUIJobExam.arc,1,,Job Master,LVL
@@ -360880,7 +360876,7 @@ l'utilisation de la mini-carte"
 230,OPTION_MSG_TEXTURE_RESOLUTION,テクスチャ解像度,Résolution des textures,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,230,,,Résolution des textures
 111,OPTION_MSG_TIME,時間を表示する,Afficher l'heure,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,111,,,Afficher l'heure
 112,OPTION_MSG_TIMETYPE,表示時間の設定,Fuseau horaire,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,112,,,Fuseau horaire
-37,OPTION_MSG_TITLE_M_TITLE00,Device Config,Traduction VF par Bankichi - Version : 4.1.1,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,37,,,Traduction VF par Bankichi - Version : 4.1.1
+37,OPTION_MSG_TITLE_M_TITLE00,Device Config,Traduction VF par Bankichi - Version : 4.1.2,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,37,,,Traduction VF par Bankichi - Version : 4.1.2
 38,OPTION_MSG_TITLE_M_TITLE01,デバイス設定,        ,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,38,,,        
 38,OPTION_MSG_TITLE_M_TITLE01,デバイス設定,        ,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,38,,,        
 38,OPTION_MSG_TITLE_M_TITLE01,デバイス設定,        ,ui\00_message\ui\option_res_win.gmd,\ui\uGUIOption.arc,uGUIOption.arc,38,,,        
@@ -360924,7 +360920,7 @@ l'utilisation de la mini-carte"
 183,character_phisical_attack,筋力,Force,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,183,,,Force
 156,character_sex,性別,Sexe,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,156,,,Sexe
 159,character_st,スタミナ,Endurance,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,159,,,Endurance
-181,character_tiredness,疲労攻力,Att. d'epuisement,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,181,,,Att. d'epuisement
+181,character_tiredness,疲労攻力,Atk epuisement,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,181,,,Atk epuisement
 166,character_total_bo,ブラッドオーブ総献上量,Total de Blood Orbs,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,166,,,Total de Blood Orbs
 186,dye_color_all,オールマイティ,Tout-puissant,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,186,,,Tout-puissant
 185,dye_color_black,黒,Noir,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,185,,,Noir
@@ -360945,10 +360941,10 @@ l'utilisation de la mini-carte"
 57,give_holy_drain,与【聖吸】蓄積値,Inflige Drain sacré,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,57,,,Inflige Drain sacré
 62,give_holy_resist_down,与【聖防低下】蓄積値,Réduit la résistance sacrée,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,62,,,Réduit la résistance sacrée
 60,give_ice_resist_down,与【氷防低下】蓄積値,Réduit la résistance à la glace,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,60,,,Réduit la résistance à la glace
-66,give_magic_attack_down,与【魔攻低下】蓄積値,Reduit Att. magi.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,66,,,Reduit Att. magi.
-67,give_magic_difense_down,与【魔防低下】蓄積値,Reduit Def. magi.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,67,,,Reduit Def. magi.
+66,give_magic_attack_down,与【魔攻低下】蓄積値,Reduit Atk magique,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,66,,,Reduit Atk magique
+67,give_magic_difense_down,与【魔防低下】蓄積値,Reduit Def. magique,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,67,,,Reduit Def. magique
 52,give_petrify,与【石化】蓄積値,Inflige Pétrification,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,52,,,Inflige Pétrification
-64,give_physical_attack_down,与【物攻低下】蓄積値,Reduit Att. phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,64,,,Reduit Att. phys.
+64,give_physical_attack_down,与【物攻低下】蓄積値,Reduit Atk phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,64,,,Reduit Atk phys.
 65,give_physical_difense_down,与【物防低下】蓄積値,Reduit Def. phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,65,,,Reduit Def. phys.
 45,give_poison,与【毒】蓄積値,Inflige Poison,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,45,,,Inflige Poison
 47,give_sleep,与【睡眠】蓄積値,Inflige Sommeil,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,47,,,Inflige Sommeil
@@ -360968,7 +360964,7 @@ l'utilisation de la mini-carte"
 108,item_categoryname_special,ジョブ専用,Classe,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,108,,,Classe
 104,item_categoryname_use,消費,Consommable,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,104,,,Consommable
 106,item_categoryname_weapon,装備品,Équiper,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,106,,,Équiper
-27,item_chance,チャンス攻力,Att. d'opportunite,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,27,,,Att. d'opportunite
+27,item_chance,チャンス攻力,Atk opportunite,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,27,,,Atk opportunite
 154,item_craft_gained_exp,装備強化ポイント,Amélioration,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,154,,,Amélioration
 7,item_effect,効能,Effet,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,7,,,Effet
 17,item_equip_clast,装着中クレスト,Pose d'emblème,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,17,,,Pose d'emblème
@@ -360994,8 +360990,8 @@ l'utilisation de la mini-carte"
 153,item_tower_shield_collect_point,フォースストック数,Réserve de Force maximale,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,153,,,Réserve de Force maximale
 8,item_use_limit,使用制限,Limite d'utilisation,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,8,,,Limite d'utilisation
 20,item_weapon_type,武器タイプ,Type d'arme,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,20,,,Type d'arme
-22,magic_attack,魔法攻撃力,Att. magi.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,22,,,Att. magi.
-69,magic_difence,魔法防御力,Def. magi.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,69,,,Def. magi.
+22,magic_attack,魔法攻撃力,Atk magique,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,22,,,Atk magique
+69,magic_difence,魔法防御力,Def. magique,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,69,,,Def. magique
 224,material_cateforyname_add_status,特質錬石,Slayer Stone,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,224,,,Slayer Stone
 129,material_cateforyname_alchemy,錬金材,Matériau d'alchimie,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,129,,,Matériau d'alchimie
 221,material_cateforyname_all,すべて,Tout,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,221,,,Tout
@@ -361084,7 +361080,7 @@ l'utilisation de la mini-carte"
 178,pawn_number_of_adventure,冒険回数,Nb. de fabrications,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,178,,,Nb. de fabrications
 177,pawn_number_of_support,サポート回数,Nb. de combats,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,177,,,Nb. de combats
 68,phisical_difence,物理防御力,Def. phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,68,,,Def. phys.
-21,physical_attack,物理攻撃力,Att. phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,21,,,Att. phys.
+21,physical_attack,物理攻撃力,Atk phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,21,,,Atk phys.
 79,resist_cought_fire,延焼耐性,Résistance à la Brûlure,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,79,,,Résistance à la Brûlure
 91,resist_curse,呪い耐性,Résistance à la Malédiction,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,91,,,Résistance à la Malédiction
 78,resist_dark,闇耐性,Résistance aux ténèbres,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,78,,,Résistance aux ténèbres
@@ -361103,11 +361099,11 @@ l'utilisation de la mini-carte"
 75,resist_ice,氷耐性,Résistance à la glace,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,75,,,Résistance à la glace
 96,resist_ice_resist_down,氷防低下耐性,Résistance à la baisse de résistance à la glace,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,96,,,Résistance à la baisse de résistance à la glace
 218,resist_item_sealed,アイテム封印耐性,Résistance au Blocage des objets,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,218,,,Résistance au Blocage des objets
-102,resist_magic_attack_down,魔攻低下耐性,Resist. baisse Att. magi.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,102,,,Resist. baisse Att. magi.
-103,resist_magic_difense_down,魔防低下耐性,Resist. baisse Def. magi.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,103,,,Resist. baisse Def. magi.
+102,resist_magic_attack_down,魔攻低下耐性,Resist. baisse Atk magique,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,102,,,Resist. baisse Atk magique
+103,resist_magic_difense_down,魔防低下耐性,Resist. baisse Def. magique,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,103,,,Resist. baisse Def. magique
 225,resist_magma,マグマ耐性,Résistance au magma,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,225,,,Résistance au magma
 93,resist_petrify,石化耐性,Résistance à la Pétrification,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,93,,,Résistance à la Pétrification
-100,resist_physical_attack_down,物攻低下耐性,Resist. baisse Att. phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,100,,,Resist. baisse Att. phys.
+100,resist_physical_attack_down,物攻低下耐性,Resist. baisse Atk phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,100,,,Resist. baisse Atk phys.
 101,resist_physical_difense_down,物防低下耐性,Resist. baisse Def. phys.,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,101,,,Resist. baisse Def. phys.
 84,resist_poison,毒耐性,Resist. (poison),ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,84,,,Resist. (poison)
 86,resist_sleep,睡眠耐性,Résistance au Sommeil,ui\00_message\ui\parameter.gmd,\ui\menu_cmn.arc,menu_cmn.arc,86,,,Résistance au Sommeil
@@ -362286,8 +362282,8 @@ vous reviendrez à votre classe d'origine."
 0,popp_mokuteki_1,冒険目的,Objectif de l'aventure,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUIPopProfile.arc,uGUIPopProfile.arc,0,,,Objectif de l'aventure
 1,popp_mokuteki_2,活動場所,Lieu d'activité,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,1,,,Lieu d'activité
 1,popp_mokuteki_2,活動場所,Lieu d'activité,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUIPopProfile.arc,uGUIPopProfile.arc,1,,,Lieu d'activité
-4,popp_party,パーティー参加,Invitations de groupe,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,4,,,Invitations de groupe
-4,popp_party,パーティー参加,Invitations de groupe,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUIPopProfile.arc,uGUIPopProfile.arc,4,,,Invitations de groupe
+4,popp_party,パーティー参加,Ouvert aux groupes,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,4,,,Ouvert aux groupes
+4,popp_party,パーティー参加,Ouvert aux groupes,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUIPopProfile.arc,uGUIPopProfile.arc,4,,,Ouvert aux groupes
 2,popp_playstyle,プレイスタイル,Style de jeu,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,2,,,Style de jeu
 2,popp_playstyle,プレイスタイル,Style de jeu,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUIPopProfile.arc,uGUIPopProfile.arc,2,,,Style de jeu
 10,popp_pt_ng,受けない,Refuser,ui\00_message\ui\pop_profile_res.gmd,\ui\uGUICharacterSelect.arc,uGUICharacterSelect.arc,10,,,Refuser
@@ -364675,8 +364671,8 @@ touches si nécessaire.",ui\00_message\ui\system_messasge_win.gmd,\systemFlow.ar
 leur disposition et modifiez l'attribution des
 touches si nécessaire."
 1,sys_announce_check_strage,ハードディスクドライブの容量をチェックしています,"Traduction Française par Bankichi
-              Version : 4.1.1",ui\00_message\ui\system_messasge_win.gmd,\systemFlow.arc,systemFlow.arc,1,,,"Traduction Française par Bankichi
-              Version : 4.1.1"
+              Version : 4.1.2",ui\00_message\ui\system_messasge_win.gmd,\systemFlow.arc,systemFlow.arc,1,,,"Traduction Française par Bankichi
+              Version : 4.1.2"
 11,sys_announce_check_strage_fail,"ハードディスクドライブ容量の
 チェックに失敗しました
 ランチャーへ戻ります","Échec de la vérification du disque dur. Retour au
@@ -373157,12 +373153,16 @@ Ajoute une onde de pression à l'explosion.</COL>"
 8,CUSTOM_SKILL_INFO_02_30,"ダガーを高速回転させ、敵を巻き込み斬りつける
 <PADM>左スティック<KEYM>移動キー</KEYM>で任意方向に移動できる
 <COL ffdc78>LV UP毎に攻撃威力の上昇
-LV.６で移動距離が延長／攻撃ヒット数増加</COL>","Faites tournoyer vos dagues à grande vitesse
-pour taillader les ennemis proches. Utilisez <PADM>le stick gauche<KEYM>la touche de déplacement</KEYM> pour avancer en tournant.
+LV.６で移動距離が延長／攻撃ヒット数増加</COL>","Faites tournoyer vos dagues rapidement
+pour taillader les ennemis proches.
+Pour avancer en tournant, utilisez
+<PADM>le stick gauche<KEYM>la touche de déplacement</KEYM>.
 <COL ffdc78>LV ↑: Augmente les dégâts.
 LV.6: Augmente la distance parcourue.
-Augmente le nombre de coups.</COL>",ui\00_message\skill\custom_skill_info_02.gmd,\skill\custom_skill_data_02.arc,custom_skill_data_02.arc,8,,Custom Skill Info,"Faites tournoyer vos dagues à grande vitesse
-pour taillader les ennemis proches. Utilisez <PADM>le stick gauche<KEYM>la touche de déplacement</KEYM> pour avancer en tournant.
+Augmente le nombre de coups.</COL>",ui\00_message\skill\custom_skill_info_02.gmd,\skill\custom_skill_data_02.arc,custom_skill_data_02.arc,8,,Custom Skill Info,"Faites tournoyer vos dagues rapidement
+pour taillader les ennemis proches.
+Pour avancer en tournant, utilisez
+<PADM>le stick gauche<KEYM>la touche de déplacement</KEYM>.
 <COL ffdc78>LV ↑: Augmente les dégâts.
 LV.6: Augmente la distance parcourue.
 Augmente le nombre de coups.</COL>"
